@@ -32,6 +32,7 @@ DOMAIN = "telegram_bot"
 OUT_DIR = ROOT / "custom_components" / DOMAIN
 PATCH_DIR = ROOT / "patches"
 OVERLAY_DIR = ROOT / "overlay"
+STATE_FILE = ROOT / "build-state.json"
 WHEEL_PREFIX = f"homeassistant/components/{DOMAIN}/"
 
 NEW_EXAMPLE = (
@@ -169,7 +170,14 @@ def main() -> None:
     if args.source_dir and not args.ha_version:
         raise SystemExit("--source-dir requires --ha-version")
     ha_version = args.ha_version or latest_ha_version()
-    version = f"{ha_version}-p{patches_hash()}"
+    state = {"ha_version": ha_version, "patches_hash": patches_hash(), "revision": 1}
+    if STATE_FILE.exists():
+        old = json.loads(STATE_FILE.read_text("utf-8"))
+        if old.get("ha_version") == ha_version:
+            same = old.get("patches_hash") == state["patches_hash"]
+            state["revision"] = old["revision"] if same else old["revision"] + 1
+    # 2026.11.3, then 2026.11.3.2, 2026.11.3.3 ... when our patches change
+    version = ha_version if state["revision"] == 1 else f"{ha_version}.{state['revision']}"
     log(f"Home Assistant {ha_version} -> integration version {version}")
 
     if OUT_DIR.exists():
@@ -201,6 +209,7 @@ def main() -> None:
         "render_readme": True,
     }
     write_json(ROOT / "hacs.json", hacs)
+    write_json(STATE_FILE, state)
 
     print(f"ha_version={ha_version}")
     print(f"version={version}")
