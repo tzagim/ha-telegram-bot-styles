@@ -1,0 +1,90 @@
+name: Build from upstream Home Assistant
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day, 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      ha_version:
+        description: "Home Assistant version to build from (empty = latest stable)"
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - "patches/**"
+      - "overlay/**"
+      - "scripts/**"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Build patched integration
+        id: build
+        env:
+          HA_VERSION: ${{ inputs.ha_version }}
+        run: |
+          if [ -n "$HA_VERSION" ]; then
+            python3 -I scripts/build.py --ha-version "$HA_VERSION" | tee -a "$GITHUB_OUTPUT"
+          else
+            python3 -I scripts/build.py | tee -a "$GITHUB_OUTPUT"
+          fi
+          python3 -m compileall -q custom_components/telegram_bot
+
+      - name: Check whether this release already exists
+        id: exists
+        env:
+          TAG: ${{ steps.build.outputs.tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release $TAG already exists - nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit, tag and release
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.build.outputs.tag }}
+          HA: ${{ steps.build.outputs.ha_version }}
+        run: |
+          find custom_components -name __pycache__ -type d -prune -exec rm -rf {} +
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add custom_components hacs.json
+          git commit -m "Build $TAG from Home Assistant $HA" || echo "No file changes"
+          git push origin HEAD:main
+          gh release create "$TAG" \
+            --title "$TAG" \
+            --notes "Built automatically from Home Assistant **$HA** (\`homeassistant/components/telegram_bot\`) with the button-style patch applied.
+
+          Requires Home Assistant $HA or newer."
+
+      - name: Open an issue if the build failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$(gh issue list --state open --label build-failed --json number --jq '.[].number')" ]; then
+            gh label create build-failed --color B60205 --force
+            gh issue create --label build-failed \
+              --title "Automatic build failed" \
+              --body "The upstream code probably changed and the patch no longer applies. Log: $RUN_URL"
+          fi
