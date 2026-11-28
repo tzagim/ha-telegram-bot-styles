@@ -1,10 +1,1408 @@
 {
+  "config": {
+    "abort": {
+      "already_configured": "שירות זה כבר מוגדר"
+    },
+    "error": {
+      "bot_logout_failed": "נכשלה ההתנתקות מבוט הטלגרם. יש לנסות שוב מאוחר יותר.",
+      "invalid_api_key": "מפתח API לא חוקי",
+      "invalid_proxy_url": "{proxy_url_error}",
+      "invalid_trusted_networks": "רשת מהימנה לא חוקית: {error_message}",
+      "invalid_url": "כתובת האתר חייבת להתחיל ב-https",
+      "no_url_available": "נדרשת כתובת אתר מכיוון שלא הגדרת כתובת אתר חיצונית ב-Home Assistant",
+      "telegram_error": "שגיאה מטלגרם: {error_message}"
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "api_key": "מפתח API"
+        },
+        "data_description": {
+          "api_key": "אסימון ה-API של הבוט שלך."
+        },
+        "title": "אימות מחדש של בוט טלגרם"
+      },
+      "reconfigure": {
+        "data": {
+          "platform": "פלטפורמה"
+        },
+        "data_description": {
+          "platform": "הטמעת בוט של טלגרם"
+        },
+        "description": "הגדרה מחדש של בוט טלגרם",
+        "sections": {
+          "additional_settings": {
+            "data": {
+              "api_endpoint": "נקודת קצה של ה-API",
+              "proxy_url": "כתובת אתר של פרוקסי"
+            },
+            "data_description": {
+              "api_endpoint": "נקודת קצה של שרת ה-API של בוט הטלגרם. \nהבוט **יינעל למשך 10 דקות** אם יבוצע שינוי לברירת המחדל. \nברירת מחדל: `{default_api_endpoint}`.",
+              "proxy_url": "כתובת URL של פרוקסי אם עובדת מאחורי אחת כזו, כולל שם משתמש וסיסמה באופן אופציונלי. \n ({socks_url})"
+            },
+            "name": "הגדרות נוספות"
+          }
+        },
+        "title": "הגדרת בוט טלגרם"
+      },
+      "user": {
+        "data": {
+          "api_key": "אסימון API",
+          "platform": "פלטפורמה"
+        },
+        "data_description": {
+          "api_key": "אסימון ה-API של הבוט שלך.",
+          "platform": "הטמעת בוט של טלגרם"
+        },
+        "description": "כדי ליצור בוט טלגרם, יש לבצע את השלבים הבאים:\n\n1. לפתוח את טלגרם ולהתחיל שיחה עם [{botfather_username}]({botfather_url}).\n1. שליחת הפקודה '/newbot'.\n1. מעקב אחר ההוראות כדי ליצור את הבוט שלך ולקבל את אסימון ה-API שלך.",
+        "sections": {
+          "additional_settings": {
+            "data": {
+              "api_endpoint": "נקודת קצה של ה-API",
+              "proxy_url": "כתובת אתר של פרוקסי"
+            },
+            "data_description": {
+              "api_endpoint": "נקודת קצה של שרת ה-API של בוט הטלגרם. \nהבוט **יינעל למשך 10 דקות** אם יבוצע שינוי לברירת המחדל. \nברירת מחדל: `{default_api_endpoint}`.",
+              "proxy_url": "כתובת URL של פרוקסי אם עובדת מאחורי אחת כזו, כולל שם משתמש וסיסמה באופן אופציונלי. \n ({socks_url})"
+            },
+            "name": "הגדרות נוספות"
+          }
+        }
+      },
+      "webhooks": {
+        "data": {
+          "trusted_networks": "רשתות מהימנות",
+          "url": "כתובת אתר"
+        },
+        "data_description": {
+          "trusted_networks": "גישה לשרת טלגרם - ACL כרשימה. \n ברירת מחדל: 149.154.160.0/20, 91.108.4.0/22",
+          "url": "אפשר להחליף את כתובת האתר החיצונית מתצורת Home Assistant עבור הגדרות שונות."
+        },
+        "title": "תצורת רשת Webhooks"
+      }
+    }
+  },
+  "config_subentries": {
+    "allowed_chat_ids": {
+      "abort": {
+        "already_configured": "צ'אט כבר הוגדר",
+        "entry_not_loaded": "{telegram_bot} לא נטען"
+      },
+      "entry_type": "מזהה צ'אט מותר",
+      "error": {
+        "chat_not_found": "הצ'אט לא נמצא",
+        "telegram_error": "שגיאה מטלגרם: {error_message}"
+      },
+      "initiate_flow": {
+        "user": "הוספת מזהה צ'אט מורשה"
+      },
+      "step": {
+        "user": {
+          "data": {
+            "chat_id": "מזהה צ'אט"
+          },
+          "data_description": {
+            "chat_id": "מזהה המייצג את המשתמש או את הצ'אט הקבוצתי שאליו ניתן לשלוח הודעות."
+          },
+          "title": "הוספת צ'אט"
+        }
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "update_event": {
+        "name": "עדכון אירוע",
+        "state_attributes": {
+          "args": {
+            "name": "ארגומנטים של פקודה שהתקבלו"
+          },
+          "chat_id": {
+            "name": "מזהה צ'אט"
+          },
+          "command": {
+            "name": "פקודה שהתקבלה"
+          },
+          "data": {
+            "name": "שאילתת שיחה חוזרת שהתקבלה"
+          },
+          "date": {
+            "name": "תאריך ושעה שהתקבלו"
+          },
+          "event_type": {
+            "state": {
+              "telegram_attachment": "קובץ מצורף התקבל",
+              "telegram_callback": "התקבלה שאילתת התקשרות חוזרת",
+              "telegram_command": "פקודה התקבלה",
+              "telegram_sent": "הודעה נשלחה",
+              "telegram_text": "הודעת טקסט התקבלה"
+            }
+          },
+          "file_id": {
+            "name": "מזהה קובץ שהתקבל"
+          },
+          "file_mime_type": {
+            "name": "סוג MIME של קובץ שהתקבל"
+          },
+          "file_name": {
+            "name": "שם הקובץ שהתקבל"
+          },
+          "file_size": {
+            "name": "גודל הקובץ שהתקבל (בייטים)"
+          },
+          "from_first": {
+            "name": "התקבל משם פרטי"
+          },
+          "from_last": {
+            "name": "התקבל משם משפחה"
+          },
+          "id": {
+            "name": "מזהה"
+          },
+          "message_id": {
+            "name": "מזהה הודעה שנשלחה"
+          },
+          "message_tag": {
+            "name": "תגית הודעה שנשלחה"
+          },
+          "message_thread_id": {
+            "name": "מזהה שרשור הודעה שהתקבלה"
+          },
+          "text": {
+            "name": "התקבל טקסט/כיתוב"
+          },
+          "user_id": {
+            "name": "התקבל מזיהוי משתמש"
+          }
+        }
+      }
+    }
+  },
   "exceptions": {
+    "action_failed": {
+      "message": "הפעולה נכשלה. {error}"
+    },
+    "allowlist_external_dirs_error": {
+      "message": "נתיב הקובץ לא הוגדר ב- allowlist_external_dirs."
+    },
+    "entry_not_loaded": {
+      "message": "{telegram_bot} לא נטען"
+    },
+    "failed_to_load_url": {
+      "message": "טעינת כתובת האתר נכשלה: {error}"
+    },
+    "invalid_chat_ids": {
+      "message": "מזהי צ'אט לא חוקיים: {chat_ids}. נא להגדיר את מזהי הצ'אט עבור {bot_name}."
+    },
+    "invalid_directory_path": {
+      "message": "נתיב ספרייה לא חוקי: {directory_path}הנתיב אינו יכול להכיל `~` או `..`."
+    },
+    "invalid_file_name": {
+      "message": "שם קובץ לא חוקי: {file_name}שם הקובץ אינו יכול להכיל `~`, `..`, `/` או `\\`."
+    },
+    "invalid_inline_keyboard": {
+      "message": "ערך לא חוקי עבור מקלדת מוטבעת. רק מחרוזות או רשימות מתקבלות."
+    },
+    "invalid_notify_entity": {
+      "message": "ישות הודעה לא חוקית: {entity_id}"
+    },
+    "missing_allowed_chat_ids": {
+      "message": "לא נמצאו מזהי צ'אט מותרים. יש להוסיף מזהי צ'אט מותרים עבור {bot_name}."
+    },
+    "missing_input": {
+      "message": "{field} נדרש."
+    },
+    "missing_notify_entities": {
+      "message": "נא לציין לפחות ישות אחת לדיווח."
+    },
+    "multiple_errors": {
+      "message": "הפעולה נכשלה עקב מספר שגיאות.\n{errors}"
+    },
     "invalid_inline_keyboard_button": {
       "message": "כל כפתור במקלדת המוטבעת חייב לכלול \"text\" שאינו ריק, ובדיוק אחד מהשדות \"callback_data\" או \"url\"."
     },
     "invalid_inline_keyboard_style": {
       "message": "סגנון כפתור לא תקין \"{style}\". הערכים האפשריים: {valid_styles}."
+    }
+  },
+  "issues": {
+    "deprecated_timeout_parameter": {
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "הפרמטר `timeout` עבור {integration_title} מוסר"
+          }
+        }
+      },
+      "title": "הפרמטר `timeout` עבור {integration_title} מוסר"
+    },
+    "migrate_chat_ids_in_target": {
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "הפרמטר `target` עבור {integration_title} מוסר"
+          }
+        }
+      },
+      "title": "הפרמטר `target` עבור {integration_title} מוסר"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "parse_mode": "מצב ניתוח"
+        },
+        "data_description": {
+          "parse_mode": "מצב ניתוח ברירת מחדל עבור הודעות אם אינו מפורש בנתוני ההודעה."
+        },
+        "title": "הגדרת בוט הטלגרם"
+      }
+    }
+  },
+  "selector": {
+    "authentication": {
+      "options": {
+        "basic": "בסיסי",
+        "bearer_token": "אסימון נושא",
+        "digest": "Digest"
+      }
+    },
+    "chat_action": {
+      "options": {
+        "choose_sticker": "בחירת מדבקה",
+        "find_location": "מציאת מיקום",
+        "record_video": "הקלטת וידאו",
+        "record_video_note": "הקלטת הערת וידאו",
+        "record_voice": "הקלטת קול",
+        "typing": "בהקלדה",
+        "upload_document": "מעלה מסמך",
+        "upload_photo": "מעלה תמונה",
+        "upload_video": "מעלה סרטון",
+        "upload_video_note": "מעלה הערת וידאו",
+        "upload_voice": "העלאת שמע"
+      }
+    },
+    "media": {
+      "fields": {
+        "authentication": "אימות",
+        "caption": "כיתוב",
+        "file": "קובץ",
+        "media_type": "סוג המדיה",
+        "password": "סיסמה",
+        "url": "כתובת אתר",
+        "username": "שם משתמש",
+        "verify_ssl": "אימות SSL"
+      }
+    },
+    "media_type": {
+      "options": {
+        "animation": "הנפשה",
+        "audio": "שמע",
+        "document": "מסמך",
+        "photo": "תמונה",
+        "video": "וידאו"
+      }
+    },
+    "parse_mode": {
+      "options": {
+        "html": "HTML",
+        "markdown": "Markdown (דור קודם)",
+        "markdownv2": "MarkdownV2",
+        "plain_text": "טקסט רגיל"
+      }
+    },
+    "platforms": {
+      "options": {
+        "broadcast": "שידור",
+        "polling": "סקרים",
+        "webhooks": "Webhooks"
+      }
+    }
+  },
+  "services": {
+    "answer_callback_query": {
+      "description": "מגיב לשאילתת התקשרות חוזרת שמקורה בלחיצה על כפתור מקלדת מקוונת. התשובה תוצג למשתמש כהתראה בחלק העליון של מסך הצ'אט או כהתראה.",
+      "fields": {
+        "callback_query_id": {
+          "description": "מזהה ייחודי של תגובת ההתקשרות החוזרת.",
+          "name": "מזהה שאילתת התקשרות חוזרת"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם כדי לענות על שאילתת הקריאה החוזרת.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "message": {
+          "description": "גוף הודעת טקסט לא מעוצבת של ההודעה.",
+          "name": "הודעה"
+        },
+        "show_alert": {
+          "description": "הצגת הודעה קבועה.",
+          "name": "הצגת התראה"
+        }
+      },
+      "name": "מענה לשאילתת התקשרות חוזרת"
+    },
+    "delete_message": {
+      "description": "מחיקת הודעה שנשלחה בעבר.",
+      "fields": {
+        "chat_id": {
+          "description": "מזהה הצ'אט שבו למחוק את ההודעה.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם למחיקת ההודעה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "message_id": {
+          "description": "מזהה ההודעה למחיקה.",
+          "name": "מזהה הודעה"
+        }
+      },
+      "name": "מחיקת הודעה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "download_file": {
+      "description": "הורדת הקובץ לנתיב מקומי.",
+      "fields": {
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לקבלת הקובץ.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "directory_path": {
+          "description": "נתיב הספרייה המקומית לשמירת הקובץ. ברירת המחדל היא הספרייה 'telegram_bot' בתוך ספריית התצורה של Home Assistant.",
+          "example": "/config/telegram_bot",
+          "name": "נתיב הספרייה"
+        },
+        "file_id": {
+          "description": "מזהה הקובץ שיש לקבל.",
+          "name": "מזהה קובץ"
+        },
+        "file_name": {
+          "description": "שם לשמירת הקובץ. אם לא יסופק, ייעשה שימוש בשם הקובץ המקורי.",
+          "name": "שם קובץ"
+        }
+      },
+      "name": "הורדת קובץ"
+    },
+    "edit_caption": {
+      "description": "עריכת הכיתוב של הודעה שנשלחה בעבר.",
+      "fields": {
+        "caption": {
+          "description": "גוף ההודעה של ההתראה.",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מזהה הצ'אט היכן לערוך את הכיתוב.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לעריכת הכיתוב.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "message_id": {
+          "description": "מזהה ההודעה שיש לערוך.",
+          "name": "מזהה הודעה"
+        }
+      },
+      "name": "עריכת כיתוב",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "edit_message": {
+      "description": "עריכת הודעה שנשלחה בעבר.",
+      "fields": {
+        "chat_id": {
+          "description": "מזהה הצ'אט היכן לערוך את ההודעה.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לעריכת ההודעה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_web_page_preview": {
+          "description": "משבית תצוגות מקדימות של קישורים עבור קישורים בהודעה.",
+          "name": "השבתת התצוגה המקדימה של דף האינטרנט"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "message": {
+          "description": "גוף ההודעה של ההתראה.",
+          "name": "הודעה"
+        },
+        "message_id": {
+          "description": "מזהה ההודעה שיש לערוך.",
+          "name": "מזהה הודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "title": {
+          "description": "כותרת אופציונלית להתראה שלך. יורכב בתור '%כותרת\n%הודעה'.",
+          "name": "כותרת"
+        }
+      },
+      "name": "עריכת הודעה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "edit_message_media": {
+      "description": "עריכת תוכן המדיה של הודעה שנשלחה בעבר.",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "caption": {
+          "description": "כותרת המדיה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות העיצוב]({formatting_options_url}).",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מזהה הצ'אט היכן לערוך את ההודעה.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לעריכת מדיית ההודעה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי למדיה.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "media_type": {
+          "description": "הקלדה עבור המדיה החדשה.",
+          "name": "סוג המדיה"
+        },
+        "message_id": {
+          "description": "מזהה ההודעה שיש לערוך.",
+          "name": "מזהה הודעה"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "url": {
+          "description": "נתיב מרוחק למדיה.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "עריכת מדיה של הודעה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "edit_replymarkup": {
+      "description": "עריכת המקלדת המוטבעת של הודעה שנשלחה בעבר.",
+      "fields": {
+        "chat_id": {
+          "description": "מזהה הצ'אט שבו יש לערוך את סימון התשובות.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לעריכת סימון התשובה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "message_id": {
+          "description": "מזהה ההודעה שיש לערוך.",
+          "name": "מזהה הודעה"
+        }
+      },
+      "name": "עריכת סימון תשובה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "leave_chat": {
+      "description": "מסיר את הבוט מהצ'אט.",
+      "fields": {
+        "chat_id": {
+          "description": "מזהה הצ'אט של הקבוצה שממנה יש להסיר את הבוט.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם כדי לעזוב את הצ'אט.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        }
+      },
+      "name": "עזיבת הצ'אט",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_animation": {
+      "description": "שולח אנימציה.",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "caption": {
+          "description": "כותרת המדיה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות העיצוב]({formatting_options_url}).",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת האנימציה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי לסרטון GIF או H.264/MPEG-4 AVC ללא קול.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "url": {
+          "description": "נתיב מרוחק לסרטון GIF או H.264/MPEG-4 AVC ללא קול.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "שליחת הנפשה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "send_chat_action": {
+      "description": "שולח פעולת צ'אט.",
+      "fields": {
+        "chat_action": {
+          "description": "פעולת צ'אט לשליחה.",
+          "name": "פעולת צ'אט"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת פעולת הצ'אט.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        }
+      },
+      "name": "פעולת שליחת צ'אט",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_document": {
+      "description": "שולח מסמך.",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "caption": {
+          "description": "כותרת המדיה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות העיצוב]({formatting_options_url}).",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת המסמך.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי למסמך.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "url": {
+          "description": "נתיב מרוחק למסמך.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "שליחת מסמך",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "send_location": {
+      "description": "שולח מיקום.",
+      "fields": {
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת המיקום.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "latitude": {
+          "description": "קו הרוחב לשליחה.",
+          "name": "קו רוחב"
+        },
+        "longitude": {
+          "description": "קו האורך לשליחה.",
+          "name": "קו אורך"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        }
+      },
+      "name": "שליחת מיקום",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_media_group": {
+      "description": "שולח קבוצת תמונות, סרטונים, מסמכים או קובצי אודיו כאלבום. ניתן לקבץ מסמכים וקובצי אודיו באלבום רק עם הודעות מאותו סוג.",
+      "fields": {
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם שיש לשלוח לקבוצת המדיה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "media": {
+          "description": "רשימת מדיה שיש לשלוח.",
+          "name": "מדיה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "protect_content": {
+          "description": "מגן על תוכן ההודעה שנשלחה מפני העברה ושמירה.",
+          "name": "הגנה על תוכן"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        }
+      },
+      "name": "שלח קבוצת מדיה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_message": {
+      "description": "שולח התראה.",
+      "fields": {
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת ההודעה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "disable_web_page_preview": {
+          "description": "משבית תצוגות מקדימות של קישורים עבור קישורים בהודעה.",
+          "name": "השבתת התצוגה המקדימה של דף האינטרנט"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית. רשימה ריקה מנקה מקלדת שהוגדרה קודם לכן.",
+          "name": "מקלדת"
+        },
+        "message": {
+          "description": "גוף ההודעה של ההודעה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות עיצוב]({formatting_options_url}).",
+          "name": "הודעה"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "title": {
+          "description": "כותרת אופציונלית להתראה שלך. יורכב בתור '%כותרת\n%הודעה'.",
+          "name": "כותרת"
+        }
+      },
+      "name": "שלח הודעה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_message_draft": {
+      "description": "מציג הודעה חלקית (טיוטה) בטלגרם בזמן שההודעה המלאה עדיין נוצרת.",
+      "fields": {
+        "chat_id": {
+          "description": "מזהה צ'אט אחד או יותר שאושרו מראש לשליחת טיוטת ההודעה.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת טיוטת ההודעה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "draft_id": {
+          "description": "מזהה ייחודי של טיוטת ההודעה. שינויים בטיוטות עם אותו מזהה מוצגים באנימציה.",
+          "name": "מזהה טיוטה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "message": {
+          "description": "חלק זמין מההודעה להתראה זמנית.\nלא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות עיצוב]({formatting_options_url}).",
+          "name": "הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        }
+      },
+      "name": "שלח טיוטת הודעה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_photo": {
+      "description": "שולח תמונה.",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "caption": {
+          "description": "כותרת המדיה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות העיצוב]({formatting_options_url}).",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת התמונה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי לתמונה.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "url": {
+          "description": "נתיב מרוחק לתמונה.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "שלח תמונה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "send_poll": {
+      "description": "שולח סקר.",
+      "fields": {
+        "allows_multiple_answers": {
+          "description": "אם הסקר מאפשר מספר תשובות.",
+          "name": "אפשר תשובות מרובות"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת הסקר.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "is_anonymous": {
+          "description": "אם הסקר צריך להיות אנונימי. זוהי ברירת המחדל.",
+          "name": "הוא אנונימי"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "open_period": {
+          "description": "משך הזמן בשניות שהסקר יהיה פעיל לאחר יצירתו, 5-600.",
+          "name": "תקופה פתוחה"
+        },
+        "options": {
+          "description": "רשימת אפשרויות תשובה, 2-10 מחרוזות 1-100 תווים כל אחת.",
+          "name": "אפשרויות"
+        },
+        "question": {
+          "description": "שאלת סקר, 1-300 תווים.",
+          "name": "שאלה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        }
+      },
+      "name": "שליחת סקר",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
+    },
+    "send_sticker": {
+      "description": "שליחת מדבקה",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת המדבקה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי למדבקת .webp או .tgs מונפשת סטטית.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "sticker_id": {
+          "description": "מזהה של מדבקה שקיימת בשרתי טלגרם.",
+          "name": "מזהה מדבקה"
+        },
+        "url": {
+          "description": "נתיב מרוחק למדבקת .webp או .tgs מונפשת סטטית.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "שליחת מדבקה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "send_video": {
+      "description": "שליחת וידיאו.",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "caption": {
+          "description": "כותרת המדיה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות העיצוב]({formatting_options_url}).",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת הסרטון.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי לווידאו.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "parse_mode": {
+          "description": "מנתח עבור טקסט ההודעה. \n ניתן לראות את [אפשרויות עיצוב]({formatting_options_url}) לפרטים נוספים.",
+          "name": "מצב ניתוח"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "url": {
+          "description": "נתיב מרוחק לסרטון.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "שלח סרטון",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "send_voice": {
+      "description": "שליחת הודעה קולית.",
+      "fields": {
+        "authentication": {
+          "description": "הגדרה באיזו שיטת אימות להשתמש. מוגדר ל'בסיסי' עבור אימות בסיסי של HTTP, 'תקציר' עבור אימות תקציר HTTP או 'אסימון נושא' עבור אימות אסימון נושא OAuth 2.0.",
+          "name": "שיטת אימות"
+        },
+        "caption": {
+          "description": "כותרת המדיה. \n לא ניתן לנתח ישויות? יש לעצב את ההודעה שלך בהתאם ל[אפשרויות העיצוב]({formatting_options_url}).",
+          "name": "כיתוב"
+        },
+        "chat_id": {
+          "description": "מערך של מזהי צ'אט מורשים מראש לשליחת ההודעה. אם לא קיים, מזהה הצ'אט המותר הראשון הוא ברירת המחדל.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לשליחת הודעת הקולית.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "disable_notification": {
+          "description": "שולח את ההודעה בשקט. משתמשי iOS ומשתמשי אינטרנט לא יקבלו התראה, משתמשי אנדרואיד יקבלו התראה ללא קול.",
+          "name": "השבתת הודעה"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "file": {
+          "description": "נתיב מקומי להודעה קולית.",
+          "name": "קובץ"
+        },
+        "inline_keyboard": {
+          "description": "רשימת שורות של פקודות, מופרדות בפסיקים, כדי ליצור מקלדת מוטבעת מותאמת אישית עם לחצנים עם נתוני התקשרות חוזרים משויכים.",
+          "name": "מקלדת מוטבעת"
+        },
+        "keyboard": {
+          "description": "רשימה של שורות של פקודות, מופרדות בפסיקים, ליצירת מקלדת מותאמת אישית.",
+          "name": "מקלדת"
+        },
+        "message_tag": {
+          "description": "תיוג עבור הודעה שנשלחה.",
+          "name": "תג הודעה"
+        },
+        "message_thread_id": {
+          "description": "מזהה ייחודי עבור רצף הודעות היעד (נושא) של הפורום; לקבוצות על בפורום בלבד.",
+          "name": "מזהה שרשור ההודעה"
+        },
+        "password": {
+          "description": "סיסמה (או אסימון נושא) עבור כתובת אתר הדורשת אימות.",
+          "name": "סיסמה"
+        },
+        "reply_to_message_id": {
+          "description": "סמן את ההודעה כתשובה להודעה קודמת.",
+          "name": "תשובה למזהה הודעה"
+        },
+        "url": {
+          "description": "נתיב מרוחק להודעה קולית.",
+          "name": "כתובת אתר"
+        },
+        "username": {
+          "description": "שם משתמש עבור כתובת אתר הדורשת אימות 'בסיסי' או 'תקציר'.",
+          "name": "שם משתמש"
+        },
+        "verify_ssl": {
+          "description": "הפעלה או השבתה של אימות אישור SSL. יש להפוך ללא זמין בהורדת קובץ מכתובת URL ואינך רוצה לאמת את אישור SSL של השרת.",
+          "name": "אימות SSL"
+        }
+      },
+      "name": "שליחת קול",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        },
+        "url_options": {
+          "name": "אפשרויות כתובת"
+        }
+      }
+    },
+    "set_message_reaction": {
+      "description": "מגדיר את תגובת הבוט להודעה נתונה.",
+      "fields": {
+        "chat_id": {
+          "description": "מזהה הצ'אט שמכיל את ההודעה.",
+          "name": "מזהה צ'אט"
+        },
+        "config_entry_id": {
+          "description": "ערך התצורה המייצג את בוט הטלגרם לקביעת תגובת ההודעה.",
+          "name": "קביעת תצורה של מזהה ערך"
+        },
+        "entity_id": {
+          "description": "יעדי התראה.",
+          "name": "הודעה ליעד"
+        },
+        "is_big": {
+          "description": "האם אנימציית התגובה צריכה להיות גדולה.",
+          "name": "אנימציה גדולה"
+        },
+        "message_id": {
+          "description": "מזהה ההודעה שיש להגיב אליה.",
+          "name": "מזהה הודעה"
+        },
+        "reaction": {
+          "description": "תגובת אימוג'י לשימוש.",
+          "name": "תגובה"
+        }
+      },
+      "name": "הגדרת תגובת הודעה",
+      "sections": {
+        "additional_fields": {
+          "name": "אפשרויות נוספות"
+        }
+      }
     }
   }
 }

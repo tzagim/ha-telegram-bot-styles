@@ -494,7 +494,7 @@
           "name": "Parse mode"
         },
         "title": {
-          "description": "Optional title for your notification. Will be composed as '%title\\n%message'.",
+          "description": "Optional title for your notification. Will be composed as '%title\n%message'.",
           "name": "Title"
         }
       },
@@ -974,7 +974,7 @@
           "name": "Reply to message ID"
         },
         "title": {
-          "description": "Optional title for your notification. Will be composed as '%title\\n%message'.",
+          "description": "Optional title for your notification. Will be composed as '%title\n%message'.",
           "name": "Title"
         }
       },
