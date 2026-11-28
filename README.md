@@ -15,7 +15,12 @@ new release, so you can update from HACS.
 
 ## Install (HACS)
 
-1. HACS → ⋮ → **Custom repositories** → add this repository's URL, type **Integration**.
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?category=integration&repository=ha-telegram-bot-styles&owner=tzagim)
+
+Click the button above, or add it manually:
+
+1. HACS → ⋮ → **Custom repositories** → add
+   `https://github.com/tzagim/ha-telegram-bot-styles`, type **Integration**.
 2. Search for **Telegram bot (button styles)** → **Download**.
 3. Restart Home Assistant. Your existing Telegram bot configuration keeps working.
 
