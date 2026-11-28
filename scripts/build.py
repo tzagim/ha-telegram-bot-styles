@@ -191,6 +191,8 @@ def main() -> None:
     manifest_path = OUT_DIR / "manifest.json"
     manifest = json.loads(manifest_path.read_text("utf-8"))
     manifest["version"] = version
+    manifest["codeowners"] = ["@tzagim"]
+    manifest["issue_tracker"] = "https://github.com/tzagim/ha-telegram-bot-styles/issues"
     write_json(manifest_path, manifest)
 
     hacs = {
