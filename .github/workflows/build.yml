@@ -67,7 +67,7 @@ jobs:
           find custom_components -name __pycache__ -type d -prune -exec rm -rf {} +
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add custom_components hacs.json
+          git add custom_components hacs.json build-state.json
           git commit -m "Build $TAG from Home Assistant $HA" || echo "No file changes"
           git push origin HEAD:main
           gh release create "$TAG" \
