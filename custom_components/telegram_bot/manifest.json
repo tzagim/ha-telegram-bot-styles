@@ -5,7 +5,7 @@
     "messaging_notifications.chat_apps"
   ],
   "codeowners": [
-    "@hanwg"
+    "@tzagim"
   ],
   "config_flow": true,
   "connectivity": [
@@ -25,5 +25,6 @@
   "requirements": [
     "python-telegram-bot[socks]==22.7"
   ],
-  "version": "2026.11.3-p3bcbcbef"
+  "version": "2026.11.3-p5bff47bb",
+  "issue_tracker": "https://github.com/tzagim/ha-telegram-bot-styles/issues"
 }
