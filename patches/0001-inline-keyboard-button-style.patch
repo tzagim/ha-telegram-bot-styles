@@ -1,0 +1,52 @@
+--- a/bot.py
++++ b/bot.py
+@@ -154,6 +154,39 @@
+     }
+ 
+ 
++VALID_INLINE_KEYBOARD_BUTTON_STYLES = {"primary", "success", "danger"}
++
++
++def _make_styled_button(entry: dict[str, Any]) -> InlineKeyboardButton:
++    """Build one button from {"text", "callback_data" | "url", "style"}."""
++    text = entry.get(ATTR_TEXT)
++    style = entry.get("style")
++    url = entry.get(ATTR_URL)
++    data = entry.get("callback_data")
++    if style is not None and style not in VALID_INLINE_KEYBOARD_BUTTON_STYLES:
++        raise ServiceValidationError(
++            translation_domain=DOMAIN,
++            translation_key="invalid_inline_keyboard_style",
++            translation_placeholders={
++                "style": str(style),
++                "valid_styles": ", ".join(sorted(VALID_INLINE_KEYBOARD_BUTTON_STYLES)),
++            },
++        )
++    if not isinstance(text, str) or not text:
++        raise ServiceValidationError(
++            translation_domain=DOMAIN,
++            translation_key="invalid_inline_keyboard_button",
++        )
++    if isinstance(url, str) and url and data is None:
++        return InlineKeyboardButton(text, url=url, style=style)
++    if isinstance(data, str) and data and url is None:
++        return InlineKeyboardButton(text, callback_data=data, style=style)
++    raise ServiceValidationError(
++        translation_domain=DOMAIN,
++        translation_key="invalid_inline_keyboard_button",
++    )
++
++
+ class BaseTelegramBot:
+     """The base class for the telegram bot."""
+ 
+@@ -398,6 +431,9 @@
+                         buttons.append(InlineKeyboardButton(label, callback_data=key))
+             elif isinstance(row_keyboard, list):
+                 for entry in row_keyboard:
++                    if isinstance(entry, dict):
++                        buttons.append(_make_styled_button(entry))
++                        continue
+                     text_btn, data_btn = entry
+                     if data_btn.startswith("https://"):
+                         buttons.append(InlineKeyboardButton(text_btn, url=data_btn))

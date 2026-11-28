@@ -1,0 +1,10 @@
+{
+  "exceptions": {
+    "invalid_inline_keyboard_button": {
+      "message": "Each inline keyboard button requires a non-empty \"text\" and exactly one non-empty \"callback_data\" or \"url\"."
+    },
+    "invalid_inline_keyboard_style": {
+      "message": "Invalid button style \"{style}\". Must be one of: {valid_styles}."
+    }
+  }
+}

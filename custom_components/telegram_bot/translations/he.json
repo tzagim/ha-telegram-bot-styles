@@ -1,0 +1,10 @@
+{
+  "exceptions": {
+    "invalid_inline_keyboard_button": {
+      "message": "כל כפתור במקלדת המוטבעת חייב לכלול \"text\" שאינו ריק, ובדיוק אחד מהשדות \"callback_data\" או \"url\"."
+    },
+    "invalid_inline_keyboard_style": {
+      "message": "סגנון כפתור לא תקין \"{style}\". הערכים האפשריים: {valid_styles}."
+    }
+  }
+}
