@@ -4,11 +4,13 @@
             "already_configured": "Dienst is al geconfigureerd"
         },
         "error": {
+            "bot_logout_failed": "Uitloggen van de Telegram-bot mislukt. Probeer het later opnieuw.",
             "invalid_api_key": "Ongeldige API-sleutel",
             "invalid_proxy_url": "{proxy_url_error}",
             "invalid_trusted_networks": "Ongeldig vertrouwd netwerk: {error_message}",
             "invalid_url": "URL moet beginnen met https",
-            "no_url_available": "URL is vereist omdat je geen externe URL hebt geconfigureerd in Home Assistant"
+            "no_url_available": "URL is vereist omdat je geen externe URL hebt geconfigureerd in Home Assistant",
+            "telegram_error": "Fout van Telegram: {error_message}"
         },
         "step": {
             "reauth_confirm": {
@@ -25,13 +27,18 @@
                     "platform": "Platform"
                 },
                 "data_description": {
-                    "platform": "Telegram bot implementatie"
+                    "platform": "Implementatie van de Telegram-bot"
                 },
                 "description": "Telegram-bot opnieuw instellen",
                 "sections": {
                     "additional_settings": {
                         "data": {
-                            "api_endpoint": "API-eindpunt"
+                            "api_endpoint": "API-endpoint",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Endpoint van de API-server voor de Telegram-bot.\nDe bot wordt **10 minuten geblokkeerd** als je terugschakelt naar de standaard.\nStandaard: `{default_api_endpoint}`.",
+                            "proxy_url": "Proxy-URL als je achter een proxy werkt, optioneel met gebruikersnaam en wachtwoord.\n({socks_url})"
                         },
                         "name": "Aanvullende instellingen"
                     }
@@ -40,18 +47,23 @@
             },
             "user": {
                 "data": {
-                    "api_key": "API-sleutel",
+                    "api_key": "API-token",
                     "platform": "Platform"
                 },
                 "data_description": {
                     "api_key": "Het API-token van de bot.",
-                    "platform": "Telegram bot implementatie"
+                    "platform": "Implementatie van de Telegram-bot"
                 },
-                "description": "Volg deze stappen om een Telegram-bot te maken:\n\n1. Open Telegram en start een chat met [{botfather_username}]({botfather_url}).\n2. Stuur het commando '/newbot'.\n3. Volg de instructies om een bot te maken en de API-token te verkrijgen.",
+                "description": "Volg deze stappen om een Telegram-bot te maken:\n\n1. Open Telegram en start een chat met [{botfather_username}]({botfather_url}).\n1. Stuur het commando `/newbot`.\n1. Volg de instructies om je bot te maken en je API-token te krijgen.",
                 "sections": {
                     "additional_settings": {
                         "data": {
-                            "api_endpoint": "API-eindpunt"
+                            "api_endpoint": "API-endpoint",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Endpoint van de API-server voor de Telegram-bot.\nDe bot wordt **10 minuten geblokkeerd** als je terugschakelt naar de standaard.\nStandaard: `{default_api_endpoint}`.",
+                            "proxy_url": "Proxy-URL als je achter een proxy werkt, optioneel met gebruikersnaam en wachtwoord.\n({socks_url})"
                         },
                         "name": "Aanvullende instellingen"
                     }
@@ -63,20 +75,23 @@
                     "url": "URL"
                 },
                 "data_description": {
-                    "trusted_networks": "Telegram server toegang ACL als lijst. \nStandaard: 149.154.160.0/20, 91.108.4.0/22",
+                    "trusted_networks": "ACL voor toegang door de Telegram-server, als lijst.\nStandaard: 149.154.160.0/20, 91.108.4.0/22",
                     "url": "Sta toe om de externe URL van de Home Assistant-configuratie te overschrijven voor verschillende configuraties."
                 },
-                "title": "Webhooks netwerkconfiguratie"
+                "title": "Netwerkconfiguratie voor webhooks"
             }
         }
     },
     "config_subentries": {
         "allowed_chat_ids": {
             "abort": {
-                "already_configured": "Chat al geconfigureerd"
+                "already_configured": "Chat al geconfigureerd",
+                "entry_not_loaded": "{telegram_bot} is niet geladen"
             },
+            "entry_type": "Toegestane chat-ID",
             "error": {
-                "chat_not_found": "Chat niet gevonden"
+                "chat_not_found": "Chat niet gevonden",
+                "telegram_error": "Fout van Telegram: {error_message}"
             },
             "initiate_flow": {
                 "user": "Toegestane chat-ID toevoegen"
@@ -89,12 +104,106 @@
                     "data_description": {
                         "chat_id": "ID van de gebruiker of groepschat waarnaar berichten kunnen worden verzonden."
                     },
+                    "description": "Stuur eerst een willekeurig bericht naar je bot: [{bot_username}]({bot_url}). Dit is nodig omdat Telegram niet toestaat dat bots zelf een chat met gebruikers beginnen.\n\nVolg daarna deze stappen om je chat-ID te vinden:\n\n1. Open Telegram en start een chat met [{id_bot_username}]({id_bot_url}).\n1. Stuur een willekeurig bericht naar de bot.\n1. Je chat-ID staat in het veld `ID` van het antwoord van de bot.\n\nMeest recente chat: {most_recent_chat}",
                     "title": "Chat toevoegen"
                 }
             }
         }
     },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Update-gebeurtenis",
+                "state_attributes": {
+                    "args": {
+                        "name": "Ontvangen commando-argumenten"
+                    },
+                    "chat_id": {
+                        "name": "Chat-ID"
+                    },
+                    "command": {
+                        "name": "Ontvangen commando"
+                    },
+                    "data": {
+                        "name": "Ontvangen callback-query"
+                    },
+                    "date": {
+                        "name": "Ontvangen datum en tijd"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Bijlage ontvangen",
+                            "telegram_callback": "Callback-query ontvangen",
+                            "telegram_command": "Commando ontvangen",
+                            "telegram_sent": "Bericht verzonden",
+                            "telegram_text": "Tekstbericht ontvangen"
+                        }
+                    },
+                    "file_id": {
+                        "name": "Ontvangen bestands-ID"
+                    },
+                    "file_mime_type": {
+                        "name": "Ontvangen MIME-type van bestand"
+                    },
+                    "file_name": {
+                        "name": "Ontvangen bestandsnaam"
+                    },
+                    "file_size": {
+                        "name": "Ontvangen bestandsgrootte (bytes)"
+                    },
+                    "from_first": {
+                        "name": "Ontvangen van voornaam"
+                    },
+                    "from_last": {
+                        "name": "Ontvangen van achternaam"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "ID van verzonden bericht"
+                    },
+                    "message_tag": {
+                        "name": "Tag van verzonden bericht"
+                    },
+                    "message_thread_id": {
+                        "name": "Ontvangen thread-ID van bericht"
+                    },
+                    "text": {
+                        "name": "Ontvangen tekst/bijschrift"
+                    },
+                    "user_id": {
+                        "name": "Ontvangen van gebruikers-ID"
+                    }
+                }
+            }
+        }
+    },
     "exceptions": {
+        "action_failed": {
+            "message": "Actie mislukt. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "Bestandspad is niet geconfigureerd in allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "Kan geen verbinding maken met Telegram."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} is niet geladen"
+        },
+        "failed_to_load_url": {
+            "message": "Laden van {url} mislukt: {error}"
+        },
+        "failed_to_load_url_empty": {
+            "message": "Laden van {url} mislukt: de server gaf geen gegevens terug."
+        },
+        "failed_to_load_url_status": {
+            "message": "Laden van {url} mislukt: de server antwoordde met statuscode {status_code}."
+        },
+        "invalid_api_key": {
+            "message": "Het API-token van de Telegram-bot is ongeldig."
+        },
         "invalid_chat_ids": {
             "message": "Ongeldige chat-ID's: {chat_ids}. Configureer de chat-ID's voor {bot_name}."
         },
@@ -104,8 +213,35 @@
         "invalid_file_name": {
             "message": "Ongeldige bestandsnaam: {file_name}. De bestandsnaam mag geen `~`, `..`, `/` of `\\` bevatten."
         },
+        "invalid_inline_keyboard": {
+            "message": "Ongeldige waarde voor inline-toetsenbord. Alleen strings of lijsten worden geaccepteerd."
+        },
+        "invalid_notify_entity": {
+            "message": "Ongeldige notificatie-entiteit: {entity_id}"
+        },
         "missing_allowed_chat_ids": {
-            "message": "Geen toegestane chat-ID's gevonden. Voeg toegelaten chat-ID's toe voor {bot_name}."
+            "message": "Geen toegestane chat-ID's gevonden. Voeg toegestane chat-ID's toe voor {bot_name}."
+        },
+        "missing_input": {
+            "message": "{field} is verplicht."
+        },
+        "missing_notify_entities": {
+            "message": "Geef minstens 1 notificatie-entiteit op."
+        },
+        "multiple_errors": {
+            "message": "Actie mislukt met meerdere fouten.\n{errors}"
+        },
+        "no_file_path": {
+            "message": "Telegram gaf geen pad terug voor het opgevraagde bestand."
+        },
+        "platform_setup_failed": {
+            "message": "Instellen van de Telegram-bot mislukt."
+        }
+    },
+    "issues": {
+        "deprecated_verify_ssl_default": {
+            "description": "Een Telegram-botactie probeerde een bestand te downloaden van {url}, maar het SSL-certificaat van die server kon niet worden geverifieerd.\n\nDe actie stelt de optie **SSL verifi\u00ebren** niet in, dus Home Assistant heeft de download opnieuw geprobeerd zonder het certificaat te verifi\u00ebren. Deze terugvaloptie verdwijnt in een toekomstige versie, en dan mislukt de actie.\n\nLos dit op door het SSL-certificaat van de server in orde te maken. Zonder verificatie kan iedereen die de verbinding kan onderscheppen zich voordoen als de server, de inloggegevens uit de actie lezen en het bestand vervangen. Accepteer je dat risico, bijvoorbeeld voor een server op je eigen netwerk, stel dan in plaats daarvan `verify_ssl: false` in bij de acties die van die server downloaden (onder **URL-opties** in de interface). Herstart daarna Home Assistant om dit probleem op te lossen.",
+            "title": "Telegram-botactie downloadt van een server met een niet-geverifieerd SSL-certificaat"
         }
     },
     "options": {
@@ -122,15 +258,55 @@
         }
     },
     "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Basic",
+                "bearer_token": "Bearer-token",
+                "digest": "Digest"
+            }
+        },
+        "chat_action": {
+            "options": {
+                "choose_sticker": "Sticker kiezen",
+                "find_location": "Locatie zoeken",
+                "record_video": "Video opnemen",
+                "record_video_note": "Videobericht opnemen",
+                "record_voice": "Spraakbericht opnemen",
+                "typing": "Typen",
+                "upload_document": "Document uploaden",
+                "upload_photo": "Foto uploaden",
+                "upload_video": "Video uploaden",
+                "upload_video_note": "Videobericht uploaden",
+                "upload_voice": "Spraakbericht uploaden"
+            }
+        },
         "media": {
             "fields": {
+                "authentication": "Authenticatie",
+                "caption": "Bijschrift",
+                "file": "Bestand",
+                "media_type": "Mediatype",
                 "password": "Wachtwoord",
-                "url": "URL"
+                "url": "URL",
+                "username": "Gebruikersnaam",
+                "verify_ssl": "SSL verifi\u00ebren"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Animatie",
+                "audio": "Audio",
+                "document": "Document",
+                "photo": "Foto",
+                "video": "Video"
             }
         },
         "parse_mode": {
             "options": {
-                "html": "HTML"
+                "html": "HTML",
+                "markdown": "Markdown (Legacy)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "Platte tekst"
             }
         },
         "platforms": {
@@ -143,13 +319,14 @@
     },
     "services": {
         "answer_callback_query": {
-            "description": "Reageert op een callback-query die is ontstaan door te klikken op een online toetsenbordknop. Het antwoord wordt aan de gebruiker getoond als een notificatie bovenaan het chatscherm of als een waarschuwing.",
+            "description": "Reageert op een callback-query die is ontstaan door een knop van een inline toetsenbord te selecteren. Het antwoord wordt aan de gebruiker getoond als een notificatie bovenaan het chatscherm of als een waarschuwing.",
             "fields": {
                 "callback_query_id": {
-                    "name": "Callback query ID"
+                    "description": "Unieke ID van het callback-antwoord.",
+                    "name": "Callback-query-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de callback-query beantwoord.",
+                    "description": "Het configuratie-item van de Telegram-bot die de callback-query beantwoordt.",
                     "name": "Configuratie-item-ID"
                 },
                 "message": {
@@ -161,63 +338,99 @@
                     "name": "Toon alert"
                 }
             },
-            "name": "Antwoord call-back query"
+            "name": "Callback-query beantwoorden"
         },
         "delete_message": {
             "description": "Verwijdert een eerder verzonden bericht.",
             "fields": {
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "ID van de chat waarin het bericht moet worden verwijderd.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die het bericht verwijderd.",
+                    "description": "Het configuratie-item van de Telegram-bot die het bericht verwijdert.",
                     "name": "Configuratie-item-ID"
+                },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
                 },
                 "message_id": {
-                    "name": "Bericht ID"
+                    "description": "Leestime-out",
+                    "name": "Bericht-ID"
                 }
             },
-            "name": "Verwijder bericht"
-        },
-        "download_file": {
-            "fields": {
-                "config_entry_id": {
-                    "name": "Configuratie-item-ID"
-                },
-                "file_name": {
-                    "name": "Bestandsnaam"
+            "name": "Bericht verwijderen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
                 }
             }
         },
+        "download_file": {
+            "description": "Download het bestand naar een lokaal pad.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Het configuratie-item van de Telegram-bot die het bestand ophaalt.",
+                    "name": "Configuratie-item-ID"
+                },
+                "directory_path": {
+                    "description": "Lokale map waarin het bestand wordt opgeslagen. Standaard is dit de map 'telegram_bot' in je Home Assistant-configuratiemap.",
+                    "example": "/config/telegram_bot",
+                    "name": "Mappad"
+                },
+                "file_id": {
+                    "description": "ID van het bestand dat je wilt ophalen.",
+                    "name": "Bestands-ID"
+                },
+                "file_name": {
+                    "description": "Naam waaronder het bestand wordt opgeslagen. Als je niets opgeeft, wordt de oorspronkelijke bestandsnaam gebruikt.",
+                    "name": "Bestandsnaam"
+                }
+            },
+            "name": "Bestand downloaden"
+        },
         "edit_caption": {
-            "description": "Bewerkt de ondertiteling van een eerder gestuurd bericht.",
+            "description": "Bewerkt het bijschrift van een eerder verzonden bericht.",
             "fields": {
                 "caption": {
                     "description": "Berichttekst van de notificatie.",
-                    "name": "Ondertiteling"
+                    "name": "Bijschrift"
                 },
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "ID van de chat waarin het bijschrift moet worden bewerkt.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
                     "description": "Het configuratie-item van de Telegram-bot die het bijschrift bewerkt.",
                     "name": "Configuratie-item-ID"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "message_id": {
-                    "name": "Bericht ID"
+                    "description": "Leestime-out",
+                    "name": "Bericht-ID"
                 }
             },
-            "name": "Ondertiteling bewerken"
+            "name": "Bijschrift bewerken",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "edit_message": {
             "description": "Bewerkt een eerder verzonden bericht.",
             "fields": {
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "ID van de chat waarin het bericht moet worden bewerkt.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
                     "description": "Het configuratie-item van de Telegram-bot die het bericht bewerkt.",
@@ -227,8 +440,12 @@
                     "description": "Schakelt voorvertoningen voor links in berichten uit.",
                     "name": "Webpagina voorvertoning uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "message": {
@@ -236,115 +453,178 @@
                     "name": "Bericht"
                 },
                 "message_id": {
-                    "name": "Bericht ID"
+                    "description": "Leestime-out",
+                    "name": "Bericht-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
                 },
                 "title": {
                     "description": "Optionele titel voor je notificatie. Zal worden samengesteld als '%title\n%message'.",
                     "name": "Titel"
                 }
             },
-            "name": "Bewerk bericht"
+            "name": "Bericht bewerken",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "edit_message_media": {
+            "description": "Wijzigt de media van een eerder verzonden bericht.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
                 "caption": {
-                    "description": "Titel van de afbeelding.\nProblemen met verwerken van entities? Gebruik de correcte [opmaak opties]({formatting_options_url}).",
-                    "name": "Ondertiteling"
+                    "description": "De titel van de media.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
+                    "name": "Bijschrift"
                 },
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "ID van de chat waarin het bericht moet worden bewerkt.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
+                    "description": "Het configuratie-item van de Telegram-bot die de media van het bericht wijzigt.",
                     "name": "Configuratie-item-ID"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
+                    "description": "Lokaal pad naar de media.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
+                "media_type": {
+                    "description": "Type van de nieuwe media.",
+                    "name": "Mediatype"
+                },
                 "message_id": {
-                    "name": "Bericht ID"
+                    "description": "Leestime-out",
+                    "name": "Bericht-ID"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "url": {
+                    "description": "Extern pad naar de media.",
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
                     "name": "SSL verifi\u00ebren"
+                }
+            },
+            "name": "Media van bericht wijzigen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
                 }
             }
         },
         "edit_replymarkup": {
+            "description": "Bewerkt het inline toetsenbord van een eerder verzonden bericht.",
             "fields": {
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "ID van de chat waarin de antwoordopmaak moet worden bewerkt.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
                     "description": "Het configuratie-item van de Telegram-bot die de antwoordopmaak bewerkt.",
                     "name": "Configuratie-item-ID"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "message_id": {
-                    "name": "Bericht ID"
+                    "description": "Leestime-out",
+                    "name": "Bericht-ID"
                 }
             },
-            "name": "Bewerken opmaak antwoord"
+            "name": "Antwoordopmaak bewerken",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "leave_chat": {
             "description": "Verwijdert de bot uit de chat.",
             "fields": {
                 "chat_id": {
-                    "description": "Chat ID van de groep waarvan de bot verwijderd moet worden.",
-                    "name": "Chat ID"
+                    "description": "Chat-ID van de groep waaruit de bot moet worden verwijderd.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
                     "description": "Het configuratie-item van de Telegram-bot die de chat moet verlaten.",
                     "name": "Configuratie-item-ID"
+                },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
                 }
             },
-            "name": "Chat verlaten"
+            "name": "Chat verlaten",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "send_animation": {
             "description": "Stuurt een animatie.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
                 "caption": {
-                    "description": "Titel van de afbeelding.\nProblemen met verwerken van entities? Gebruik de correcte [opmaak opties]({formatting_options_url}).",
-                    "name": "Ondertiteling"
+                    "description": "De titel van de media.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
+                    "name": "Bijschrift"
+                },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de animatie verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die de animatie verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
                     "description": "Lokaal pad naar een GIF of H.264/MPEG-4 AVC video zonder geluid.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -352,18 +632,19 @@
                     "name": "Toetsenbord"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "reply_to_message_id": {
@@ -375,22 +656,52 @@
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
                     "name": "SSL verifi\u00ebren"
                 }
             },
-            "name": "Stuur animatie"
+            "name": "Animatie versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
+                }
+            }
         },
         "send_chat_action": {
+            "description": "Verstuurt een chatactie.",
             "fields": {
+                "chat_action": {
+                    "description": "Chatactie die je wilt versturen.",
+                    "name": "Chatactie"
+                },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
+                },
                 "config_entry_id": {
+                    "description": "Het configuratie-item van de Telegram-bot die de chatactie verstuurt.",
                     "name": "Configuratie-item-ID"
+                },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
+                }
+            },
+            "name": "Chatactie versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
                 }
             }
         },
@@ -398,26 +709,35 @@
             "description": "Stuurt een document.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
                 "caption": {
-                    "description": "Titel van de afbeelding.\nProblemen met verwerken van entities? Gebruik de correcte [opmaak opties]({formatting_options_url}).",
-                    "name": "Ondertiteling"
+                    "description": "De titel van de media.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
+                    "name": "Bijschrift"
+                },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die het document verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die het document verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
                     "description": "Lokaal pad naar een document.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -425,18 +745,19 @@
                     "name": "Toetsenbord"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "reply_to_message_id": {
@@ -448,27 +769,45 @@
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
                     "name": "SSL verifi\u00ebren"
                 }
             },
-            "name": "Stuur document"
+            "name": "Document versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
+                }
+            }
         },
         "send_location": {
             "description": "Stuurt een locatie",
             "fields": {
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
+                },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de locatie verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die de locatie verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -476,7 +815,7 @@
                     "name": "Toetsenbord"
                 },
                 "latitude": {
-                    "description": "De lengtegraad om te sturen.",
+                    "description": "De breedtegraad om te versturen.",
                     "name": "Breedtegraad"
                 },
                 "longitude": {
@@ -484,48 +823,81 @@
                     "name": "Lengtegraad"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "reply_to_message_id": {
                     "description": "Markeer het bericht als antwoord op een eerder bericht.",
                     "name": "Antwoord op bericht-ID"
                 }
             },
-            "name": "Stuur locatie"
+            "name": "Locatie versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "send_media_group": {
+            "description": "Verstuurt een groep foto's, video's, documenten of audiobestanden als album. Documenten en audiobestanden kunnen alleen worden gegroepeerd in een album met berichten van hetzelfde type.",
             "fields": {
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
+                },
                 "config_entry_id": {
+                    "description": "Het configuratie-item van de Telegram-bot die de mediagroep verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
+                "media": {
+                    "description": "Een lijst met media die je wilt versturen.",
+                    "name": "Media"
+                },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
+                },
+                "protect_content": {
+                    "description": "Beschermt de inhoud van het verzonden bericht tegen doorsturen en opslaan.",
+                    "name": "Inhoud beschermen"
                 },
                 "reply_to_message_id": {
                     "description": "Markeer het bericht als antwoord op een eerder bericht.",
                     "name": "Antwoord op bericht-ID"
+                }
+            },
+            "name": "Mediagroep versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
                 }
             }
         },
         "send_message": {
             "description": "Stuurt een notificatie.",
             "fields": {
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
+                },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die het bericht verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die het bericht verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
@@ -536,8 +908,12 @@
                     "description": "Schakelt voorvertoningen voor links in berichten uit.",
                     "name": "Webpagina voorvertoning uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -549,16 +925,16 @@
                     "name": "Bericht"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
                 },
                 "reply_to_message_id": {
                     "description": "Markeer het bericht als antwoord op een eerder bericht.",
@@ -569,26 +945,49 @@
                     "name": "Titel"
                 }
             },
-            "name": "Stuur bericht"
+            "name": "Bericht versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "send_message_draft": {
+            "description": "Toont een gedeeltelijk bericht (concept) in Telegram terwijl het volledige bericht nog wordt gegenereerd.",
             "fields": {
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "Een of meer vooraf geautoriseerde chat-ID's om het berichtconcept naar te sturen.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
+                    "description": "Het configuratie-item van de Telegram-bot die het berichtconcept verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
+                "draft_id": {
+                    "description": "Unieke ID van het berichtconcept. Wijzigingen in concepten met dezelfde ID worden geanimeerd.",
+                    "name": "Concept-ID"
+                },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "message": {
+                    "description": "Beschikbaar deel van het bericht voor de tijdelijke notificatie.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
                     "name": "Bericht"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
+                }
+            },
+            "name": "Berichtconcept versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
                 }
             }
         },
@@ -596,26 +995,35 @@
             "description": "Stuurt een foto.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
                 "caption": {
-                    "description": "Titel van de afbeelding.\nProblemen met verwerken van entities? Gebruik de correcte [opmaak opties]({formatting_options_url}).",
-                    "name": "Ondertiteling"
+                    "description": "De titel van de media.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
+                    "name": "Bijschrift"
+                },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de foto verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die de foto verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
                     "description": "Lokaal pad naar een afbeelding.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -623,18 +1031,19 @@
                     "name": "Toetsenbord"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "reply_to_message_id": {
@@ -646,34 +1055,54 @@
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
                     "name": "SSL verifi\u00ebren"
                 }
             },
-            "name": "Stuur foto"
+            "name": "Foto versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
+                }
+            }
         },
         "send_poll": {
             "description": "Stuurt een poll.",
             "fields": {
                 "allows_multiple_answers": {
+                    "description": "Of de poll meerdere antwoorden toestaat.",
                     "name": "Meerdere antwoorden toestaan"
                 },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
+                },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de poll verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die de poll verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "is_anonymous": {
+                    "description": "Of de poll anoniem moet zijn. Dit is de standaard.",
                     "name": "Is anoniem"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "open_period": {
                     "description": "Hoeveelheid tijd in seconden dat de poll actief zal zijn na het aanmaken, 5 - 600.",
@@ -684,7 +1113,7 @@
                     "name": "Opties"
                 },
                 "question": {
-                    "description": "Poll vraag, 1 - 300 tekens.",
+                    "description": "Pollvraag, 1-300 tekens.",
                     "name": "Vraag"
                 },
                 "reply_to_message_id": {
@@ -692,28 +1121,42 @@
                     "name": "Antwoord op bericht-ID"
                 }
             },
-            "name": "Stuur poll"
+            "name": "Poll versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                }
+            }
         },
         "send_sticker": {
             "description": "Stuurt een sticker.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
+                },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de sticker verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die de sticker verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
                     "description": "Lokaal pad naar een statische .webp of geanimeerde .tgs sticker.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -721,14 +1164,15 @@
                     "name": "Toetsenbord"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "reply_to_message_id": {
@@ -736,46 +1180,65 @@
                     "name": "Antwoord op bericht-ID"
                 },
                 "sticker_id": {
-                    "description": "ID van een sticker die bestaat op de telegram servers.",
-                    "name": "Sticker ID"
+                    "description": "ID van een sticker die op de Telegram-servers bestaat.",
+                    "name": "Sticker-ID"
                 },
                 "url": {
-                    "description": "Extern pad naar een statische .webp or geanimeerde .tgs sticker.",
+                    "description": "Extern pad naar een statische .webp- of geanimeerde .tgs-sticker.",
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
-                    "name": "Controleer SSL"
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
+                    "name": "SSL verifi\u00ebren"
                 }
             },
-            "name": "Stuur sticker"
+            "name": "Sticker versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
+                }
+            }
         },
         "send_video": {
             "description": "Stuurt een video.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
                 "caption": {
-                    "description": "Titel van de afbeelding.\nProblemen met verwerken van entities? Gebruik de correcte [opmaak opties]({formatting_options_url}).",
-                    "name": "Ondertiteling"
+                    "description": "De titel van de media.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
+                    "name": "Bijschrift"
+                },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die de video verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die de video verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
                     "description": "Lokaal pad naar een video.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -783,18 +1246,19 @@
                     "name": "Toetsenbord"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "parse_mode": {
-                    "description": "Parser voor de berichttekst.\nZie [opmaak opties]({formatting_options_url}) voor meer details.",
-                    "name": "Parse mode"
+                    "description": "Parser voor de berichttekst.\nZie [opmaakopties]({formatting_options_url}) voor meer details.",
+                    "name": "Parseermodus"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "reply_to_message_id": {
@@ -806,38 +1270,57 @@
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
-                    "name": "Controleer SSL"
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
+                    "name": "SSL verifi\u00ebren"
                 }
             },
-            "name": "Stuur video"
+            "name": "Video versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
+                }
+            }
         },
         "send_voice": {
             "description": "Stuurt een spraakbericht.",
             "fields": {
                 "authentication": {
+                    "description": "Bepaal welke authenticatiemethode wordt gebruikt. Kies 'Basic' voor HTTP basic-authenticatie, 'Digest' voor HTTP digest-authenticatie of 'Bearer token' voor OAuth 2.0 bearer-tokenauthenticatie.",
                     "name": "Authenticatiemethode"
                 },
                 "caption": {
-                    "description": "Titel van de afbeelding.\nProblemen met verwerken van entities? Gebruik de correcte [opmaak opties]({formatting_options_url}).",
-                    "name": "Ondertiteling"
+                    "description": "De titel van de media.\nKunnen entiteiten niet worden verwerkt? Maak je bericht op volgens de [opmaakopties]({formatting_options_url}).",
+                    "name": "Bijschrift"
+                },
+                "chat_id": {
+                    "description": "Een lijst met vooraf geautoriseerde chat-ID's om de notificatie naar te sturen. Als dit niet is ingesteld, is de eerste toegestane chat-ID de standaard.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
-                    "description": "Het configuratie-item van de Telegram-bot die het spraakbericht verstuurd.",
+                    "description": "Het configuratie-item van de Telegram-bot die het spraakbericht verstuurt.",
                     "name": "Configuratie-item-ID"
                 },
                 "disable_notification": {
                     "description": "Verstuurt het bericht stil. iOS-gebruikers en webgebruikers ontvangen geen notificatie, Android-gebruikers ontvangen een notificatie zonder geluid.",
                     "name": "Notificatie uitschakelen"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
                 "file": {
                     "description": "Lokaal pad naar een spraakbericht.",
                     "name": "Bestand"
                 },
                 "inline_keyboard": {
-                    "description": "Lijst van rijen commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen geassocieerd met call-back data.",
+                    "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
                 "keyboard": {
@@ -845,14 +1328,15 @@
                     "name": "Toetsenbord"
                 },
                 "message_tag": {
-                    "description": "Label voor verzonden bericht.",
-                    "name": "Bericht tag"
+                    "description": "Tag voor verzonden bericht.",
+                    "name": "Berichttag"
                 },
                 "message_thread_id": {
                     "description": "Unieke identificatie voor de berichtenthread (onderwerp) van het forum; alleen voor forum-supergroepen.",
-                    "name": "Bericht-thread ID"
+                    "name": "Berichtthread-ID"
                 },
                 "password": {
+                    "description": "Wachtwoord (of bearer token) voor een URL die authenticatie vereist.",
                     "name": "Wachtwoord"
                 },
                 "reply_to_message_id": {
@@ -864,24 +1348,56 @@
                     "name": "URL"
                 },
                 "username": {
+                    "description": "Gebruikersnaam voor een URL die 'Basic'- of 'Digest'-authenticatie vereist.",
                     "name": "Gebruikersnaam"
                 },
                 "verify_ssl": {
-                    "name": "Controleer SSL"
+                    "description": "SSL-certificaatverificatie in- of uitschakelen. Schakel dit uit als je het bestand downloadt van een URL en het SSL-certificaat van de server niet wilt valideren.",
+                    "name": "SSL verifi\u00ebren"
                 }
             },
-            "name": "Stuur spraak"
+            "name": "Spraakbericht versturen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
+                },
+                "url_options": {
+                    "name": "URL-opties"
+                }
+            }
         },
         "set_message_reaction": {
+            "description": "Stelt de reactie van de bot in op een bepaald bericht.",
             "fields": {
                 "chat_id": {
-                    "name": "Chat ID"
+                    "description": "ID van de chat met het bericht.",
+                    "name": "Chat-ID"
                 },
                 "config_entry_id": {
+                    "description": "Het configuratie-item van de Telegram-bot die de reactie op het bericht instelt.",
                     "name": "Configuratie-item-ID"
                 },
+                "entity_id": {
+                    "description": "Doelen voor de notificatie.",
+                    "name": "Notificatiedoel"
+                },
+                "is_big": {
+                    "description": "Of de reactieanimatie groot moet zijn.",
+                    "name": "Grote animatie"
+                },
                 "message_id": {
-                    "name": "Bericht ID"
+                    "description": "ID van het bericht waarop je wilt reageren.",
+                    "name": "Bericht-ID"
+                },
+                "reaction": {
+                    "description": "Emoji-reactie die je wilt gebruiken.",
+                    "name": "Reactie"
+                }
+            },
+            "name": "Reactie op bericht instellen",
+            "sections": {
+                "additional_fields": {
+                    "name": "Aanvullende opties"
                 }
             }
         }

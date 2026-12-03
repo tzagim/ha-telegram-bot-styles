@@ -192,23 +192,14 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} no est\u00e1 cargado"
         },
-        "failed_to_load_file": {
-            "message": "No se pudo cargar el archivo {file_path}."
-        },
         "failed_to_load_url": {
-            "message": "No se pudo cargar la URL: {error}"
+            "message": "No se ha podido cargar {url}: {error}"
         },
         "failed_to_load_url_empty": {
-            "message": "No se pudo cargar la URL: el servidor no devolvi\u00f3 datos."
+            "message": "No se ha podido cargar {url}: el servidor no ha devuelto ning\u00fan dato."
         },
         "failed_to_load_url_status": {
-            "message": "No se pudo cargar la URL: el servidor respondi\u00f3 con el c\u00f3digo de estado {status_code}."
-        },
-        "file_not_found": {
-            "message": "El archivo {file_path} no existe."
-        },
-        "file_permission_denied": {
-            "message": "No se puede leer el archivo {file_path}: permiso denegado."
+            "message": "No se ha podido cargar {url}: el servidor ha respondido con el c\u00f3digo de estado {status_code}."
         },
         "invalid_api_key": {
             "message": "El token API del bot de Telegram no es v\u00e1lido."
@@ -248,27 +239,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Actualiza todas las automatizaciones y scripts afectados para eliminar el par\u00e1metro `timeout` y, a continuaci\u00f3n, selecciona **Enviar** para solucionar este problema. \n\nEl par\u00e1metro obsoleto se vio por \u00faltima vez en la acci\u00f3n `{action}` procedente de `{action_origin}`.",
-                        "title": "El par\u00e1metro `timeout` para {integration_title} se va a eliminar"
-                    }
-                }
-            },
-            "title": "El par\u00e1metro `timeout` para {integration_title} se va a eliminar"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "El par\u00e1metro `target` va a quedar obsoleto. Debes actualizar las automatizaciones y los scripts que usen ese par\u00e1metro en las acciones de Telegram bot. Usa `entity_id` para especificar entidades de notificaci\u00f3n de Telegram bot o `chat_id` para sustituir `target`. \n\nPara solucionar este problema, \n1. Ve a `{action_origin}`. \n2. Actualiza la acci\u00f3n `{action}` con uno de los siguientes m\u00e9todos:    - Elimina el par\u00e1metro `target` y a\u00f1ade el nuevo par\u00e1metro `entity_id` para especificar [entidades de notificaci\u00f3n de Telegram bot]({telegram_bot_entities_url}). \n   - Sustituye el par\u00e1metro `target` por `chat_id`. \n3. Selecciona **Enviar** para solucionar este problema. \n\n**Ejemplo de acci\u00f3n antigua:** \n{example_old} \n\n**Ejemplo de acci\u00f3n nueva (usando entidades de notificaci\u00f3n):** \n{example_new_entity_id} \n\n**Ejemplo de acci\u00f3n nueva (sustituyendo `target` por `chat_id`):** {example_new_chat_id}",
-                        "title": "Se va a eliminar el par\u00e1metro `target` de {integration_title}"
-                    }
-                }
-            },
-            "title": "Se va a eliminar el par\u00e1metro `target` de {integration_title}"
+        "deprecated_verify_ssl_default": {
+            "description": "Una acci\u00f3n de un bot de Telegram intent\u00f3 descargar un archivo de {url} pero no se pudo verificar el certificado SSL de ese servidor.\n\nEsta acci\u00f3n no configura la opci\u00f3n **Verificar SSL**, por lo que Home Assistant intent\u00f3 la descarga de nuevo sin verificar el certificado. Esta soluci\u00f3n alternativa se eliminar\u00e1 en una versi\u00f3n futura, y entonces la acci\u00f3n fallar\u00e1.\n\nPara solucionar esto, corrige el certificado SSL del servidor. Sin verificaci\u00f3n, cualquiera que pueda interceptar la conexi\u00f3n puede hacerse pasar por el servidor, leer las credenciales configuradas en la acci\u00f3n y reemplazar el archivo. Si aceptas ese riesgo, por ejemplo, para un servidor en tu propia red, configura `verify_ssl: false` en las acciones que descargan desde \u00e9l (en **Opciones de URL** en la IU). A continuaci\u00f3n, reinicia Home Assistant para solucionar este problema.",
+            "title": "La acci\u00f3n del bot de Telegram descarga desde un servidor con un certificado SSL no verificado."
         }
     },
     "options": {

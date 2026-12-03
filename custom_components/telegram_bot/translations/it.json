@@ -159,9 +159,6 @@
         "cannot_connect": {
             "message": "Impossibile connettersi a Telegram."
         },
-        "failed_to_load_url": {
-            "message": "Impossibile caricare l'URL: {error}"
-        },
         "invalid_chat_ids": {
             "message": "ID chat non validi: {chat_ids}. Si prega di configurare gli ID chat per {bot_name}."
         },
@@ -173,28 +170,6 @@
         },
         "missing_input": {
             "message": "{field} \u00e8 obbligatorio."
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "Il parametro `timeout` per {integration_title} \u00e8 stato rimosso"
-                    }
-                }
-            },
-            "title": "Il parametro `timeout` per {integration_title} \u00e8 stato rimosso"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "Il parametro `target` per {integration_title} \u00e8 stato rimosso"
-                    }
-                }
-            },
-            "title": "Il parametro `target` per {integration_title} \u00e8 stato rimosso"
         }
     },
     "options": {

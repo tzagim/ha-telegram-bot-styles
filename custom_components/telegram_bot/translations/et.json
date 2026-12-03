@@ -189,21 +189,6 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} pole laaditud"
         },
-        "failed_to_load_url": {
-            "message": "URL-i laadimine nurjus: {error}"
-        },
-        "failed_to_load_url_empty": {
-            "message": "URL-i laadimine eba\u00f5nnestus: server ei tagastanud andmeid."
-        },
-        "failed_to_load_url_status": {
-            "message": "URL-i laadimine eba\u00f5nnestus: server vastas staatuskoodiga {status_code}."
-        },
-        "file_not_found": {
-            "message": "Fail {file_path} ei eksisteeri."
-        },
-        "file_permission_denied": {
-            "message": "Faili ei saa lugeda {file_path} : luba keelatud."
-        },
         "invalid_chat_ids": {
             "message": "V\u00e4\u00e4rad vestluse ID-d: {chat_ids}. Seadista vestluse ID-d {bot_name}."
         },
@@ -233,28 +218,6 @@
         },
         "no_file_path": {
             "message": "Telegram ei tagastanud taotletud faili asukohta."
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "{integration_title} parameeter \"timeout\" eemaldatakse"
-                    }
-                }
-            },
-            "title": "{integration_title} parameeter \"timeout\" eemaldatakse"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "{integration_title} parameeter \"sihtm\u00e4rk\" eemaldatakse"
-                    }
-                }
-            },
-            "title": "{integration_title} parameeter \"sihtm\u00e4rk\" eemaldatakse"
         }
     },
     "options": {

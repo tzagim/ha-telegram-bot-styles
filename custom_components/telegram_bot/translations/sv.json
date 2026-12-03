@@ -37,13 +37,13 @@
                             "proxy_url": "Proxy-URL"
                         },
                         "data_description": {
-                            "api_endpoint": "Slutpunkt f\u00f6r Telegram-botens API-server.\nBoten kommer att **sp\u00e4rras i 10 minuter** om du \u00e5terg\u00e5r till standardinst\u00e4llningen.\nStandard: `{default_api_endpoint}`.",
-                            "proxy_url": "Proxy-URL, om du arbetar bakom en. Eventuellt inklusive anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
+                            "api_endpoint": "API-serverns slutpunkt f\u00f6r Telegram-boten.\nOm du byter tillbaka till standardinst\u00e4llningen **sp\u00e4rras boten i 10 minuter**.\nStandardv\u00e4rde: `{default_api_endpoint}`.",
+                            "proxy_url": "Proxy-URL om du anv\u00e4nder en proxy. Du kan \u00e4ven ange anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
                         },
-                        "name": "Ytterligare alternativ"
+                        "name": "Ytterligare inst\u00e4llningar"
                     }
                 },
-                "title": "Inst\u00e4llning av Telegram-bot"
+                "title": "Konfigurera Telegram-boten"
             },
             "user": {
                 "data": {
@@ -54,7 +54,7 @@
                     "api_key": "API-token f\u00f6r din bot.",
                     "platform": "Implementering av Telegram-bot"
                 },
-                "description": "F\u00f6lj dessa steg f\u00f6r att skapa en Telegram-bot: \n\n1. \u00d6ppna Telegram och starta en chatt med [{botfather_username}]({botfather_url}). \n1. Skicka kommandot `/newbot`. \n1. F\u00f6lj instruktionerna f\u00f6r att skapa din bot och f\u00e5 din API-token.",
+                "description": "F\u00f6lj dessa steg f\u00f6r att skapa en Telegram-bot:\n\n1. \u00d6ppna Telegram och starta en chatt med [{botfather_username}]({botfather_url}).\n1. Skicka kommandot `/newbot`.\n1. F\u00f6lj instruktionerna f\u00f6r att skapa din bot och h\u00e4mta dess API-token.",
                 "sections": {
                     "additional_settings": {
                         "data": {
@@ -63,9 +63,9 @@
                         },
                         "data_description": {
                             "api_endpoint": "Slutpunkt f\u00f6r Telegram-botens API-server.\nBoten kommer att **sp\u00e4rras i 10 minuter** om du \u00e5terg\u00e5r till standardinst\u00e4llningen.\nStandard: `{default_api_endpoint}`.",
-                            "proxy_url": "Proxy-URL, om du arbetar bakom en. Eventuellt inklusive anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
+                            "proxy_url": "Proxy-URL om du anv\u00e4nder en proxy. Du kan \u00e4ven ange anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
                         },
-                        "name": "Ytterligare alternativ"
+                        "name": "Ytterligare inst\u00e4llningar"
                     }
                 }
             },
@@ -78,7 +78,7 @@
                     "trusted_networks": "Telegram-serverns \u00e5tkomst-ACL som lista. \nStandard: 149.154.160.0/20, 91.108.4.0/22",
                     "url": "Till\u00e5t att skriva \u00f6ver den externa URL:en fr\u00e5n Home Assistant-konfigurationen f\u00f6r olika inst\u00e4llningar."
                 },
-                "title": "Webhooks n\u00e4tverkskonfiguration"
+                "title": "Konfiguration av webhookn\u00e4tverk"
             }
         }
     },
@@ -116,7 +116,7 @@
                 "name": "Uppdatera h\u00e4ndelse",
                 "state_attributes": {
                     "args": {
-                        "name": "Mottagna kommandorargument"
+                        "name": "Mottagna kommandoargument"
                     },
                     "chat_id": {
                         "name": "Chatt-ID"
@@ -125,15 +125,15 @@
                         "name": "Mottaget kommando"
                     },
                     "data": {
-                        "name": "Mottaget callback query"
+                        "name": "Mottagen callback-fr\u00e5ga"
                     },
                     "date": {
                         "name": "Mottaget datum och tid"
                     },
                     "event_type": {
                         "state": {
-                            "telegram_attachment": "Bilaga togs emot",
-                            "telegram_callback": "Callback query mottagen",
+                            "telegram_attachment": "Bilaga mottagen",
+                            "telegram_callback": "Callback-fr\u00e5ga mottagen",
                             "telegram_command": "Kommando mottaget",
                             "telegram_sent": "Meddelande skickat",
                             "telegram_text": "Textmeddelande mottaget"
@@ -143,19 +143,19 @@
                         "name": "Mottaget fil-ID"
                     },
                     "file_mime_type": {
-                        "name": "Mottagen fil MIME-typ"
+                        "name": "Mottagen fils MIME-typ"
                     },
                     "file_name": {
                         "name": "Mottaget filnamn"
                     },
                     "file_size": {
-                        "name": "Mottagen filstorlek (bytes)"
+                        "name": "Mottagen filstorlek (byte)"
                     },
                     "from_first": {
-                        "name": "Mottaget fr\u00e5n f\u00f6rnamn"
+                        "name": "Avs\u00e4ndarens f\u00f6rnamn"
                     },
                     "from_last": {
-                        "name": "Mottaget fr\u00e5n efternamn"
+                        "name": "Avs\u00e4ndarens efternamn"
                     },
                     "id": {
                         "name": "ID"
@@ -164,16 +164,16 @@
                         "name": "Skickat meddelande-ID"
                     },
                     "message_tag": {
-                        "name": "Skickat meddelandetagg"
+                        "name": "Etikett f\u00f6r skickat meddelande"
                     },
                     "message_thread_id": {
-                        "name": "Mottaget meddelandetr\u00e5ds-ID"
+                        "name": "Tr\u00e5d-ID f\u00f6r mottaget meddelande"
                     },
                     "text": {
                         "name": "Mottagen text/bildtext"
                     },
                     "user_id": {
-                        "name": "Mottagen fr\u00e5n anv\u00e4ndar-ID"
+                        "name": "Avs\u00e4ndarens anv\u00e4ndar-ID"
                     }
                 }
             }
@@ -181,7 +181,7 @@
     },
     "exceptions": {
         "action_failed": {
-            "message": "\u00c5tg\u00e4rden misslyckades.{error}"
+            "message": "\u00c5tg\u00e4rden misslyckades. {error}"
         },
         "allowlist_external_dirs_error": {
             "message": "Fils\u00f6kv\u00e4gen har inte konfigurerats i allowlist_external_dirs."
@@ -193,19 +193,13 @@
             "message": "{telegram_bot} \u00e4r inte laddad"
         },
         "failed_to_load_url": {
-            "message": "Kunde inte l\u00e4sa in URL: {error}"
+            "message": "Kunde inte l\u00e4sa in {url}: {error}"
         },
         "failed_to_load_url_empty": {
-            "message": "Det gick inte att l\u00e4sa in URL:en: servern returnerade inga data."
+            "message": "Det gick inte att l\u00e4sa in {url}: servern returnerade inga data."
         },
         "failed_to_load_url_status": {
-            "message": "Det gick inte att l\u00e4sa in URL:en: servern svarade med statuskoden {status_code}."
-        },
-        "file_not_found": {
-            "message": "Filen {file_path} finns inte."
-        },
-        "file_permission_denied": {
-            "message": "Det g\u00e5r inte att l\u00e4sa filen {file_path}: beh\u00f6righet nekas."
+            "message": "Det gick inte att l\u00e4sa in {url}: servern svarade med statuskoden {status_code}."
         },
         "invalid_api_key": {
             "message": "Telegram-botens API-token \u00e4r ogiltig."
@@ -220,10 +214,10 @@
             "message": "Ogiltigt filnamn: {file_name}. Filnamnet f\u00e5r inte inneh\u00e5lla `~`, `..`, `/` eller `\\`."
         },
         "invalid_inline_keyboard": {
-            "message": "Ogiltigt v\u00e4rde f\u00f6r inb\u00e4ddat tangentbord. Endast str\u00e4ngar eller listor accepteras."
+            "message": "Ogiltigt v\u00e4rde f\u00f6r inline-tangentbordet. Endast str\u00e4ngar eller listor godtas."
         },
         "invalid_notify_entity": {
-            "message": "Ogiltig aviseringsenhet: {entity_id}"
+            "message": "Ogiltig aviseringsentitet: {entity_id}."
         },
         "missing_allowed_chat_ids": {
             "message": "Inga till\u00e5tna chatt-ID:n hittades. L\u00e4gg till till\u00e5tna chatt-ID:n f\u00f6r {bot_name}."
@@ -232,7 +226,7 @@
             "message": "{field} kr\u00e4vs."
         },
         "missing_notify_entities": {
-            "message": "Ange minst en mottagare."
+            "message": "Ange minst en aviseringsentitet."
         },
         "multiple_errors": {
             "message": "\u00c5tg\u00e4rden misslyckades p\u00e5 grund av flera fel.\n{errors}"
@@ -245,25 +239,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "Parametern `timeout` f\u00f6r {integration_title} tas bort"
-                    }
-                }
-            },
-            "title": "Parametern `timeout` f\u00f6r {integration_title} tas bort"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "Parametern `target` f\u00f6r {integration_title} kommer att tas bort"
-                    }
-                }
-            },
-            "title": "Parametern `target` f\u00f6r {integration_title} kommer att tas bort"
+        "deprecated_verify_ssl_default": {
+            "description": "En \u00e5tg\u00e4rd f\u00f6r Telegram-boten f\u00f6rs\u00f6kte ladda ned en fil fr\u00e5n {url}, men serverns SSL-certifikat kunde inte verifieras.\n\n\u00c5tg\u00e4rden anger inte alternativet **Verifiera SSL**, s\u00e5 Home Assistant f\u00f6rs\u00f6kte h\u00e4mta filen igen utan att verifiera certifikatet. Den h\u00e4r reservl\u00f6sningen tas bort i en framtida version, och \u00e5tg\u00e4rden kommer d\u00e5 att misslyckas.\n\nL\u00f6s problemet genom att \u00e5tg\u00e4rda serverns SSL-certifikat. Utan verifiering kan den som avlyssnar anslutningen utge sig f\u00f6r att vara servern, l\u00e4sa autentiseringsuppgifterna i \u00e5tg\u00e4rden och ers\u00e4tta filen. Om du accepterar den risken, till exempel f\u00f6r en server i ditt eget n\u00e4tverk, anger du i st\u00e4llet `verify_ssl: false` i \u00e5tg\u00e4rderna som h\u00e4mtar filer fr\u00e5n den (under **URL-alternativ** i gr\u00e4nssnittet). Starta sedan om Home Assistant s\u00e5 att problemet f\u00f6rsvinner.",
+            "title": "Telegram-boten h\u00e4mtar en fil fr\u00e5n en server med ett overifierat SSL-certifikat"
         }
     },
     "options": {
@@ -273,7 +251,7 @@
                     "parse_mode": "Parsningsl\u00e4ge"
                 },
                 "data_description": {
-                    "parse_mode": "Standardparsningsl\u00e4ge f\u00f6r meddelanden om det inte specifieras explicit i meddelandedata."
+                    "parse_mode": "Standardl\u00e4ge f\u00f6r tolkning av meddelanden n\u00e4r inget l\u00e4ge anges i meddelandedata."
                 },
                 "title": "Konfigurera Telegram-bot"
             }
@@ -284,22 +262,22 @@
             "options": {
                 "basic": "Grundl\u00e4ggande",
                 "bearer_token": "B\u00e4rartoken",
-                "digest": "Sammanfattning"
+                "digest": "Digest"
             }
         },
         "chat_action": {
             "options": {
-                "choose_sticker": "V\u00e4lja klisterm\u00e4rke",
-                "find_location": "Hitta plats",
-                "record_video": "Spela in video",
-                "record_video_note": "Spela in en videoanteckning",
-                "record_voice": "R\u00f6stinspelning",
+                "choose_sticker": "V\u00e4ljer klisterm\u00e4rke",
+                "find_location": "S\u00f6ker efter plats",
+                "record_video": "Spelar in video",
+                "record_video_note": "Spelar in videoanteckning",
+                "record_voice": "Spelar in r\u00f6stmeddelande",
                 "typing": "Skriver",
-                "upload_document": "Skickar upp dokument",
-                "upload_photo": "Skickar upp foto",
-                "upload_video": "Skickar upp video",
-                "upload_video_note": "Skickar upp videoanteckning",
-                "upload_voice": "Skickar upp r\u00f6st"
+                "upload_document": "Laddar upp dokument",
+                "upload_photo": "Laddar upp foto",
+                "upload_video": "Laddar upp video",
+                "upload_video_note": "Laddar upp videomeddelande",
+                "upload_voice": "Laddar upp r\u00f6stmeddelande"
             }
         },
         "media": {
@@ -333,7 +311,7 @@
         },
         "platforms": {
             "options": {
-                "broadcast": "Broadcast",
+                "broadcast": "Uts\u00e4ndning",
                 "polling": "Polling",
                 "webhooks": "Webhooks"
             }
@@ -390,14 +368,14 @@
             }
         },
         "download_file": {
-            "description": "Ladda ner filen till en lokal s\u00f6kv\u00e4g.",
+            "description": "H\u00e4mta filen till en lokal s\u00f6kv\u00e4g.",
             "fields": {
                 "config_entry_id": {
-                    "description": "Konfigurationsposten som avser den Telegram-bot som ska h\u00e4mta filen.",
+                    "description": "Konfigurationsposten f\u00f6r Telegram-boten som ska h\u00e4mta filen.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "directory_path": {
-                    "description": "Lokal s\u00f6kv\u00e4g till d\u00e4r filen ska sparas. Standardinst\u00e4llningen \u00e4r katalogen 'telegram_bot' i din Home Assistant-konfigurationskatalog.",
+                    "description": "Lokal katalog d\u00e4r filen ska sparas. Som standard anv\u00e4nds katalogen `telegram_bot` i Home Assistant-konfigurationskatalogen.",
                     "example": "/config/telegram_bot",
                     "name": "Katalogs\u00f6kv\u00e4g"
                 },
@@ -406,7 +384,7 @@
                     "name": "Fil-ID"
                 },
                 "file_name": {
-                    "description": "Namn att spara filen som. Om inget namn anges kommer det ursprungliga filnamnet att anv\u00e4ndas.",
+                    "description": "Namnet som filen ska sparas under. Om inget anges anv\u00e4nds det ursprungliga filnamnet.",
                     "name": "Filnamn"
                 }
             },
@@ -479,7 +457,7 @@
                     "name": "Meddelande-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "title": {
@@ -498,7 +476,7 @@
             "description": "Redigerar medieinneh\u00e5llet i ett tidigare skickat meddelande.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "caption": {
@@ -510,7 +488,7 @@
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
-                    "description": "Konfigurationsposten som representerar Telegram boten f\u00f6r att redigera meddelandemediet.",
+                    "description": "Konfigurationsposten f\u00f6r Telegram-boten vars medieinneh\u00e5ll i meddelandet ska \u00e4ndras.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "entity_id": {
@@ -518,7 +496,7 @@
                     "name": "Aviseringsm\u00e5l"
                 },
                 "file": {
-                    "description": "Lokal s\u00f6kv\u00e4g till media.",
+                    "description": "S\u00f6kv\u00e4g till en lokal mediefil.",
                     "name": "Fil"
                 },
                 "inline_keyboard": {
@@ -526,7 +504,7 @@
                     "name": "Inline-tangentbord"
                 },
                 "media_type": {
-                    "description": "Typ f\u00f6r de nya medierna.",
+                    "description": "Typ av det nya mediet.",
                     "name": "Mediatyp"
                 },
                 "message_id": {
@@ -534,11 +512,11 @@
                     "name": "Meddelande-ID"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "url": {
-                    "description": "Fj\u00e4rrv\u00e4g till media.",
+                    "description": "Fj\u00e4rrs\u00f6kv\u00e4g till mediefilen.",
                     "name": "URL"
                 },
                 "username": {
@@ -550,7 +528,7 @@
                     "name": "Verifiera SSL"
                 }
             },
-            "name": "Redigera meddelande media",
+            "name": "Redigera medieinneh\u00e5ll i meddelande",
             "sections": {
                 "additional_fields": {
                     "name": "Ytterligare alternativ"
@@ -568,7 +546,7 @@
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
-                    "description": "Den konfigurationspost som representerar den Telegram-bot som ska redigera svarsmarkeringen.",
+                    "description": "Den konfigurationspost som representerar Telegram-boten som ska redigera svarsmarkeringen.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "entity_id": {
@@ -599,7 +577,7 @@
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
-                    "description": "Konfigurationsposten som representerar Telegram-boten som ska l\u00e4mna chatten.",
+                    "description": "Den konfigurationspost som representerar Telegram-boten som ska l\u00e4mna chatten.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "entity_id": {
@@ -607,7 +585,7 @@
                     "name": "Aviseringsm\u00e5l"
                 }
             },
-            "name": "L\u00e4mna chatt",
+            "name": "L\u00e4mna chatten",
             "sections": {
                 "additional_fields": {
                     "name": "Ytterligare alternativ"
@@ -618,7 +596,7 @@
             "description": "Skickar en animation.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "caption": {
@@ -626,7 +604,7 @@
                     "name": "Bildtext"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -662,11 +640,11 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "reply_to_message_id": {
@@ -697,18 +675,18 @@
             }
         },
         "send_chat_action": {
-            "description": "Skickar en chatt\u00e5tg\u00e4rd",
+            "description": "Skickar en chatt\u00e5tg\u00e4rd.",
             "fields": {
                 "chat_action": {
                     "description": "Chatt\u00e5tg\u00e4rd som ska skickas.",
                     "name": "Chatt\u00e5tg\u00e4rd"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
-                    "description": "Konfigurationsposten som representerar Telegram boten f\u00f6r att skicka chatt\u00e5tg\u00e4rden.",
+                    "description": "Konfigurationsposten som representerar Telegram-botten som ska skicka chatt\u00e5tg\u00e4rden.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "entity_id": {
@@ -716,7 +694,7 @@
                     "name": "Aviseringsm\u00e5l"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); endast f\u00f6r forumets supergrupper.",
+                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 }
             },
@@ -731,7 +709,7 @@
             "description": "Skickar ett dokument.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "caption": {
@@ -739,7 +717,7 @@
                     "name": "Bildtext"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -775,11 +753,11 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "reply_to_message_id": {
@@ -813,7 +791,7 @@
             "description": "Skickar en plats.",
             "fields": {
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -868,11 +846,11 @@
             "description": "Skickar en samling bilder, videor, dokument eller ljudfiler som ett album. Dokument och ljudfiler kan endast samlas i ett album tillsammans med meddelanden av samma typ.",
             "fields": {
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
-                    "description": "Konfigurationsposten som avser den Telegram-bot som ska skicka mediefilen till gruppen.",
+                    "description": "Konfigurationsposten f\u00f6r Telegram-boten som ska skicka mediegruppen.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "disable_notification": {
@@ -892,7 +870,7 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "protect_content": {
@@ -915,7 +893,7 @@
             "description": "Skickar en avisering.",
             "fields": {
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -955,7 +933,7 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "reply_to_message_id": {
@@ -975,18 +953,18 @@
             }
         },
         "send_message_draft": {
-            "description": "Visar ett ofullst\u00e4ndigt meddelande (utkast) i Telegram medan hela meddelandet fortfarande genereras.",
+            "description": "Visar ett utkast till meddelande i Telegram medan resten av meddelandet genereras.",
             "fields": {
                 "chat_id": {
-                    "description": "Ett eller flera f\u00f6rhandsgodk\u00e4nda chatt-ID:n som meddelandeutkastet ska skickas till.",
+                    "description": "Ett eller flera f\u00f6rhandsgodk\u00e4nda chatt-ID:n som ska f\u00e5 utkastet till meddelande.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
-                    "description": "Konfigurationsposten som avser den Telegram-bot som ska skicka meddelandeutkastet.",
+                    "description": "Konfigurationsposten f\u00f6r Telegram-boten som ska skicka utkastet.",
                     "name": "ID f\u00f6r konfigurationspost"
                 },
                 "draft_id": {
-                    "description": "Unik identifierare f\u00f6r meddelandeutkastet. \u00c4ndringar av utkast med samma identifierare animeras.",
+                    "description": "Unikt ID f\u00f6r meddelandeutkastet. Utkast med samma ID uppdateras med en animering.",
                     "name": "Utkast-ID"
                 },
                 "entity_id": {
@@ -994,7 +972,7 @@
                     "name": "Aviseringsm\u00e5l"
                 },
                 "message": {
-                    "description": "Den del av meddelandet som \u00e4r tillg\u00e4nglig f\u00f6r tillf\u00e4llig avisering.\nG\u00e5r det inte att tolka entiteter? Formatera ditt meddelande enligt [formateringsalternativen]({formatting_options_url}).",
+                    "description": "Den del av meddelandet som ska visas tillf\u00e4lligt medan det genereras.\nG\u00e5r det inte att tolka entiteter? Formatera meddelandet enligt [formateringsalternativen]({formatting_options_url}).",
                     "name": "Meddelande"
                 },
                 "message_thread_id": {
@@ -1002,11 +980,11 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 }
             },
-            "name": "Skicka utkast till meddelande",
+            "name": "Skicka meddelandeutkast",
             "sections": {
                 "additional_fields": {
                     "name": "Ytterligare alternativ"
@@ -1017,7 +995,7 @@
             "description": "Skickar ett foto.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "caption": {
@@ -1025,7 +1003,7 @@
                     "name": "Bildtext"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -1061,11 +1039,11 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "reply_to_message_id": {
@@ -1103,7 +1081,7 @@
                     "name": "Till\u00e5t flera svar"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -1154,11 +1132,11 @@
             "description": "Skickar ett klisterm\u00e4rke.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -1194,7 +1172,7 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "reply_to_message_id": {
@@ -1232,7 +1210,7 @@
             "description": "Skickar en video.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "caption": {
@@ -1240,7 +1218,7 @@
                     "name": "Bildtext"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -1276,11 +1254,11 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
-                    "description": "Tolkare f\u00f6r meddelandetexten.\nSe [formateringsalternativ]({formatting_options_url}) f\u00f6r mer information.",
+                    "description": "Tolkningsl\u00e4ge f\u00f6r meddelandetexten.\nSe [formateringsalternativen]({formatting_options_url}) f\u00f6r mer information.",
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "reply_to_message_id": {
@@ -1314,7 +1292,7 @@
             "description": "Skickar ett r\u00f6stmeddelande.",
             "fields": {
                 "authentication": {
-                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med bearertoken.",
+                    "description": "Ange vilken autentiseringsmetod som ska anv\u00e4ndas. Anv\u00e4nd 'Basic' f\u00f6r HTTP Basic-autentisering, 'Digest' f\u00f6r HTTP Digest-autentisering eller 'Bearer token' f\u00f6r OAuth 2.0-autentisering med Bearer-token.",
                     "name": "Autentiseringsmetod"
                 },
                 "caption": {
@@ -1322,7 +1300,7 @@
                     "name": "Bildtext"
                 },
                 "chat_id": {
-                    "description": "En array av f\u00f6rgodk\u00e4nda chatt-ID:n som meddelandet ska skickas till. Om den inte finns \u00e4r det f\u00f6rsta till\u00e5tna chatt-ID:t standard.",
+                    "description": "En lista med f\u00f6rhandsgodk\u00e4nda chatt-ID:n att skicka aviseringar till. Om ingen lista anges anv\u00e4nds det f\u00f6rsta till\u00e5tna chatt-ID:t som standard.",
                     "name": "Chatt-ID"
                 },
                 "config_entry_id": {
@@ -1358,7 +1336,7 @@
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "password": {
-                    "description": "L\u00f6senord (eller bearertoken) f\u00f6r en URL som kr\u00e4ver autentisering.",
+                    "description": "L\u00f6senord (eller Bearer-token) f\u00f6r en URL som kr\u00e4ver autentisering.",
                     "name": "L\u00f6senord"
                 },
                 "reply_to_message_id": {
@@ -1408,7 +1386,7 @@
                     "name": "Stor animation"
                 },
                 "message_id": {
-                    "description": "ID f\u00f6r det meddelande att reagera p\u00e5.",
+                    "description": "ID f\u00f6r meddelandet som du vill reagera p\u00e5.",
                     "name": "Meddelande-ID"
                 },
                 "reaction": {
@@ -1416,7 +1394,7 @@
                     "name": "Reaktion"
                 }
             },
-            "name": "St\u00e4ll in meddelandereaktion",
+            "name": "St\u00e4ll in en reaktion p\u00e5 meddelandet.",
             "sections": {
                 "additional_fields": {
                     "name": "Ytterligare alternativ"

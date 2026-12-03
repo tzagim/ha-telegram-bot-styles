@@ -192,23 +192,14 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} nen\u00ed na\u010dten"
         },
-        "failed_to_load_file": {
-            "message": "Nepoda\u0159ilo se na\u010d\u00edst soubor {file_path}."
-        },
         "failed_to_load_url": {
-            "message": "Nepoda\u0159ilo se na\u010d\u00edst URL: {error}"
+            "message": "Nepoda\u0159ilo se na\u010d\u00edst {url}: {error}"
         },
         "failed_to_load_url_empty": {
-            "message": "Nepoda\u0159ilo se na\u010d\u00edst URL: server nevr\u00e1til \u017e\u00e1dn\u00e1 data."
+            "message": "Nepoda\u0159ilo se na\u010d\u00edst {url}: server nevr\u00e1til \u017e\u00e1dn\u00e1 data."
         },
         "failed_to_load_url_status": {
-            "message": "Nepoda\u0159ilo se na\u010d\u00edst URL: server odpov\u011bd\u011bl stavov\u00fdm k\u00f3dem {status_code}."
-        },
-        "file_not_found": {
-            "message": "Soubor {file_path} neexistuje."
-        },
-        "file_permission_denied": {
-            "message": "Nelze p\u0159e\u010d\u00edst soubor {file_path}: opr\u00e1vn\u011bn\u00ed odep\u0159eno."
+            "message": "Nepoda\u0159ilo se na\u010d\u00edst {url}: server odpov\u011bd\u011bl stavov\u00fdm k\u00f3dem {status_code}."
         },
         "invalid_api_key": {
             "message": "Token API bota Telegramu je neplatn\u00fd."
@@ -248,27 +239,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Aktualizujte v\u0161echny dot\u010den\u00e9 automatizace a skripty a odeberte parametr \"timeout\". Pot\u00e9 klepn\u011bte na tla\u010d\u00edtko **Odeslat**, abyste tento probl\u00e9m vy\u0159e\u0161ili.\n \nZastaral\u00fd parametr byl naposledy pou\u017eit v akci \"{action}\" poch\u00e1zej\u00edc\u00ed z \"{action_origin}\".",
-                        "title": "Parametr \"timeout\" pro {integration_title} se odeb\u00edr\u00e1"
-                    }
-                }
-            },
-            "title": "Parametr \"timeout\" pro {integration_title} se odeb\u00edr\u00e1"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Parametr \"target\" je zastaral\u00fd. M\u011bli byste aktualizovat v\u0161echny automatizace a skripty, kter\u00e9 tento parametr pou\u017e\u00edvaj\u00ed v akc\u00edch Telegram bota. Pou\u017eijte \"entity_id\" k ur\u010den\u00ed entit upozorn\u011bn\u00ed Telegram bota nebo \"chat_id\" k nahrazen\u00ed \"target\".\n \nChcete-li tento probl\u00e9m vy\u0159e\u0161it:\n1. P\u0159ejd\u011bte na \"{action_origin}\".\n2. Aktualizujte akci \"{action}\" pomoc\u00ed jedn\u00e9 z n\u00e1sleduj\u00edc\u00edch metod:\n   - Sma\u017ete parametr \"target\" a p\u0159idejte nov\u00fd parametr \"entity_id\", kter\u00fd ur\u010d\u00ed [entity upozor\u0148uj\u00edc\u00ed Telegram bota]({telegram_bot_entities_url}). \n   - Nahra\u010fte parametr \"target\" parametrem \"chat_id\".\n3. Klepmnut\u00edm na tla\u010d\u00edtko **Odeslat** tento probl\u00e9m vy\u0159e\u0161\u00edte.\n \n**P\u0159\u00edklad star\u00e9 akce:**\n{example_old}\n\n**P\u0159\u00edklad nov\u00e9 akce (s pou\u017eit\u00edm entit upozorn\u011bn\u00ed):**\n{example_new_entity_id}\n\n**P\u0159\u00edklad nov\u00e9 akce (nahrazen\u00ed \"target\" za \"chat_id\"):**\n{example_new_chat_id}",
-                        "title": "Parametr \"target\" pro {integration_title} se odeb\u00edr\u00e1"
-                    }
-                }
-            },
-            "title": "Parametr \"target\" pro {integration_title} se odeb\u00edr\u00e1"
+        "deprecated_verify_ssl_default": {
+            "description": "Akce telegramov\u00e9ho bota se pokusila st\u00e1hnout soubor z {url}, ale SSL certifik\u00e1t dan\u00e9ho serveru se nepoda\u0159ilo ov\u011b\u0159it.\n\nAkce nenastavuje volbu **Ov\u011b\u0159it SSL**, tak\u017ee Home Assistant se pokusil o sta\u017een\u00ed znovu bez ov\u011b\u0159en\u00ed certifik\u00e1tu. Tato z\u00e1lo\u017en\u00ed volba bude v budouc\u00ed verzi odebr\u00e1na a akce se pot\u00e9 nezda\u0159\u00ed.\n\nChcete-li tento probl\u00e9m vy\u0159e\u0161it, opravte SSL certifik\u00e1t serveru. Bez ov\u011b\u0159en\u00ed se kdokoli, kdo m\u016f\u017ee zachytit p\u0159ipojen\u00ed, m\u016f\u017ee vyd\u00e1vat za server, p\u0159e\u010d\u00edst si p\u0159ihla\u0161ovac\u00ed \u00fadaje nastaven\u00e9 v akci a nahradit soubor. Pokud toto riziko akceptujete, nap\u0159\u00edklad pro server ve va\u0161\u00ed vlastn\u00ed s\u00edti, nastavte v akc\u00edch, kter\u00e9 z n\u011bj stahuj\u00ed, hodnotu \"verify_ssl: false\" (v \u010d\u00e1sti **Volby URL** v u\u017eivatelsk\u00e9m rozhran\u00ed). Pot\u00e9 restartujte Home Assistanta, abyste tento probl\u00e9m vy\u0159e\u0161ili.",
+            "title": "Akce telegramov\u00e9ho bota stahuje ze serveru s neov\u011b\u0159en\u00fdm SSL certifik\u00e1tem"
         }
     },
     "options": {

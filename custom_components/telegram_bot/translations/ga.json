@@ -191,21 +191,6 @@
         "entry_not_loaded": {
             "message": "N\u00edl {telegram_bot} luchtaithe"
         },
-        "failed_to_load_url": {
-            "message": "Theip ar an URL a l\u00f3d\u00e1il: {error}"
-        },
-        "failed_to_load_url_empty": {
-            "message": "Theip ar lucht\u00fa an URL: n\u00edor fhill an freastala\u00ed aon sonra\u00ed."
-        },
-        "failed_to_load_url_status": {
-            "message": "Theip ar lucht\u00fa an URL: d\u2019fhreagair an freastala\u00ed le c\u00f3d st\u00e1dais {status_code}."
-        },
-        "file_not_found": {
-            "message": "N\u00edl an comhad {file_path} ann."
-        },
-        "file_permission_denied": {
-            "message": "N\u00ed f\u00e9idir an comhad {file_path} a l\u00e9amh: di\u00falta\u00edodh cead."
-        },
         "invalid_api_key": {
             "message": "T\u00e1 an comhartha API do bhot Telegram neamhbhail\u00ed."
         },
@@ -241,28 +226,6 @@
         },
         "platform_setup_failed": {
             "message": "Theip ar shocr\u00fa an r\u00f3bait Telegram."
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "T\u00e1 an paraim\u00e9adar `timeout` do {integration_title} \u00e1 bhaint"
-                    }
-                }
-            },
-            "title": "T\u00e1 an paraim\u00e9adar `timeout` do {integration_title} \u00e1 bhaint"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "T\u00e1 an paraim\u00e9adar `target` do {integration_title} \u00e1 bhaint"
-                    }
-                }
-            },
-            "title": "T\u00e1 an paraim\u00e9adar `target` do {integration_title} \u00e1 bhaint"
         }
     },
     "options": {

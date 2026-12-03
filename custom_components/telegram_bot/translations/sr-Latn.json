@@ -192,23 +192,14 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} nije u\u010ditan"
         },
-        "failed_to_load_file": {
-            "message": "Neuspe\u0161no u\u010ditavanje datoteke {file_path}."
-        },
         "failed_to_load_url": {
-            "message": "Nije uspelo u\u010ditavanje URL\u2011a: {error}"
+            "message": "Neuspelo u\u010ditavanje {url}: {error}"
         },
         "failed_to_load_url_empty": {
-            "message": "Neuspe\u0161no u\u010ditavanje URL adrese: server nije vratio nikakve podatke."
+            "message": "Neuspelo u\u010ditavanje {url}: server nije vratio nikakve podatke."
         },
         "failed_to_load_url_status": {
-            "message": "Neuspe\u0161no u\u010ditavanje URL adrese: server je odgovorio sa statusnim kodom {status_code}."
-        },
-        "file_not_found": {
-            "message": "Datoteka {file_path} ne postoji."
-        },
-        "file_permission_denied": {
-            "message": "Nije mogu\u0107e pro\u010ditati datoteku {file_path}: pristup je odbijen."
+            "message": "Neuspelo u\u010ditavanje {url}: server je odgovorio sa statusnim kodom {status_code}."
         },
         "invalid_api_key": {
             "message": "API token Telegram bota nije va\u017ee\u0107i."
@@ -248,27 +239,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "A\u017eurirajte sve pogo\u0111ene automatizacije i skripte da uklonite parametar `timeout`, a zatim kliknite na POTVRDI da biste re\u0161ili ovaj problem.\n\nZastareli parametar je poslednji put vi\u0111en u radnji `{action}` koja poti\u010de iz `{action_origin}`.",
-                        "title": "Parametar `timeout` za {integration_title} bi\u0107e uklonjen"
-                    }
-                }
-            },
-            "title": "Parametar `timeout` za {integration_title} bi\u0107e uklonjen"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Parametar `target` zastareva. Potrebno je da a\u017eurirate sve automatizacije i skripte koje koriste taj parametar u Telegram bot akcijama. Koristite `entity_id` da biste naveli Telegram bot notify entitete ili `chat_id` da biste zamenili `target`.\n\nDa biste re\u0161ili ovaj problem:\n1. Idite na `{action_origin}`.\n1. A\u017eurirajte akciju `{action}` koriste\u0107i jednu od slede\u0107ih metoda:\n   - Obri\u0161ite parametar `target` i dodajte novi parametar `entity_id` da biste naveli [Telegram bot notify entitete]({telegram_bot_entities_url}).\n   - Zamenite parametar `target` sa `chat_id`.\n1. Kliknite na POTVRDI da biste re\u0161ili problem.\n\n**Primer stare radnje:**\n{example_old}\n\n**Primer nove radnje (koriste\u0107i notify entitete):**\n{example_new_entity_id}\n\n**Primer nove radnje (zamena `target` sa `chat_id`):**\n{example_new_chat_id}",
-                        "title": "Parametar `target` za {integration_title} se uklanja"
-                    }
-                }
-            },
-            "title": "Parametar `target` za {integration_title} se uklanja"
+        "deprecated_verify_ssl_default": {
+            "description": "Radnja Telegram bota je poku\u0161ala da preuzme datoteku sa {url}, ali SSL sertifikat tog servera nije mogao biti proveren.\n\nRadnja nema pode\u0161enu opciju **Proveri SSL**, pa je Home Assistant ponovo poku\u0161ao preuzimanje bez provere sertifikata. Ova rezervna opcija \u0107e biti uklonjena u nekom budu\u0107em izdanju i radnja tada ne\u0107e uspeti.\n\nDa biste re\u0161ili ovo, popravite SSL sertifikat servera. Bez provere, svako ko mo\u017ee da presretne vezu mo\u017ee da se predstavi kao server, pro\u010dita akreditive pode\u0161ene u radnji i zameni datoteku. Ako prihvatate taj rizik, na primer za server na sopstvenoj mre\u017ei, umesto toga podesite `verify_ssl: false` u radnjama koje preuzimaju sa njega (pod **URL opcije** u korisni\u010dkom interfejsu). Zatim ponovo pokrenite Home Assistant da biste uklonili ovaj problem.",
+            "title": "Akcija Telegram bota preuzima datoteku sa servera sa neproverenim SSL sertifikatom"
         }
     },
     "options": {

@@ -192,23 +192,14 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} nie je na\u010d\u00edtan\u00fd"
         },
-        "failed_to_load_file": {
-            "message": "Nepodarilo sa na\u010d\u00edta\u0165 s\u00fabor {file_path}."
-        },
         "failed_to_load_url": {
-            "message": "Nepodarilo sa na\u010d\u00edta\u0165 URL: {error}"
+            "message": "Na\u010d\u00edtanie zlyhalo {url}: {error}"
         },
         "failed_to_load_url_empty": {
-            "message": "Na\u010d\u00edtanie URL sa nepodarilo: server nevr\u00e1til \u017eiadne \u00fadaje."
+            "message": "Nepodarilo sa na\u010d\u00edta\u0165 str\u00e1nku {url}: server nevr\u00e1til \u017eiadne \u00fadaje."
         },
         "failed_to_load_url_status": {
-            "message": "Na\u010d\u00edtanie URL sa nepodarilo: server odpovedal stavov\u00fdm k\u00f3dom {status_code}."
-        },
-        "file_not_found": {
-            "message": "S\u00fabor {file_path} neexistuje."
-        },
-        "file_permission_denied": {
-            "message": "S\u00fabor sa ned\u00e1 pre\u010d\u00edta\u0165 {file_path} : povolenie zamietnut\u00e9."
+            "message": "Na\u010d\u00edtanie {url} sa nepodarilo: server odpovedal stavov\u00fdm k\u00f3dom {status_code}."
         },
         "invalid_api_key": {
             "message": "Token API bota Telegram je neplatn\u00fd."
@@ -248,27 +239,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Aktualizujte v\u0161etky dotknut\u00e9 automatiz\u00e1cie a skripty, aby ste odstr\u00e1nili parameter `timeout`, a potom vyberte **Odosla\u0165**, aby ste tento probl\u00e9m vyrie\u0161ili.\n\nZastaran\u00fd parameter bol naposledy viden\u00fd v `{action}`akcia poch\u00e1dzaj\u00faca z`{action_origin}`.",
-                        "title": "Parameter `timeout` pre {integration_title} sa odstra\u0148uje"
-                    }
-                }
-            },
-            "title": "Parameter `timeout` pre {integration_title} sa odstra\u0148uje"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Parameter `target` sa ru\u0161\u00ed. Mali by ste aktualizova\u0165 v\u0161etky automatiz\u00e1cie a skripty, ktor\u00e9 pou\u017e\u00edvaj\u00fa tento parameter v akci\u00e1ch Telegram bota. Na ur\u010denie ent\u00edt upozornen\u00ed Telegram bota pou\u017eite `entity_id` alebo `chat_id` na nahradenie `target`.\n\nNa vyrie\u0161enie tohto probl\u00e9mu,\n1. Prejdite na `{action_origin}`.\n1. Aktualizujte `{action}` akciu pomocou jednej z nasleduj\u00facich met\u00f3d:\n - Odstr\u00e1\u0148te parameter `target` a pridajte nov\u00fd parameter `entity_id`, ktor\u00fd ur\u010duje [entity upozor\u0148ovan\u00e9 botom Telegramu]({telegram_bot_entities_url}).\n - Nahra\u010fte parameter `target` parametrom `chat_id`.\n1. Vyberte mo\u017enos\u0165 **Odosla\u0165**, \u010d\u00edm tento probl\u00e9m vyrie\u0161ite.\n\n**Pr\u00edklad starej akcie:**\n{example_old}\n\n**Pr\u00edklad novej akcie (s pou\u017eit\u00edm ent\u00edt upozornenia):**\n{example_new_entity_id}\n\n**Pr\u00edklad novej akcie (nahradenie `target` za `chat_id`):**\n{example_new_chat_id}",
-                        "title": "Odstra\u0148uje sa parameter `cie\u013e` pre {integration_title}"
-                    }
-                }
-            },
-            "title": "Odstra\u0148uje sa parameter `cie\u013e` pre {integration_title}"
+        "deprecated_verify_ssl_default": {
+            "description": "Bot v Telegrame sa pok\u00fasil stiahnu\u0165 s\u00fabor z {url}, ale certifik\u00e1t SSL dan\u00e9ho servera sa nepodarilo overi\u0165.\n\nAkcia nenastav\u00ed mo\u017enos\u0165 **Overi\u0165 SSL**, tak\u017ee Home Assistant sa pok\u00fasil o stiahnutie znova bez overenia certifik\u00e1tu. T\u00e1to z\u00e1lo\u017en\u00e1 mo\u017enos\u0165 bude v bud\u00facej verzii odstr\u00e1nen\u00e1 a akcia potom zlyh\u00e1.\n\nAk chcete tento probl\u00e9m vyrie\u0161i\u0165, opravte SSL certifik\u00e1t servera. Bez overenia sa ktoko\u013evek, kto dok\u00e1\u017ee zachyti\u0165 pripojenie, m\u00f4\u017ee vyd\u00e1va\u0165 za server, pre\u010d\u00edta\u0165 si poverenia nastaven\u00e9 v akcii a nahradi\u0165 s\u00fabor. Ak toto riziko akceptujete, napr\u00edklad pre server vo va\u0161ej vlastnej sieti, nastavte namiesto toho v akci\u00e1ch, ktor\u00e9 z neho s\u0165ahuj\u00fa s\u00fabory, hodnotu `verify_ssl: false` (v \u010dasti **Mo\u017enosti URL** v pou\u017e\u00edvate\u013eskom rozhran\u00ed). Potom re\u0161tartujte Home Assistant, aby ste tento probl\u00e9m vyrie\u0161ili.",
+            "title": "Akcia bota v Telegram s\u0165ahuje s\u00fabory zo servera s neoveren\u00fdm SSL certifik\u00e1tom"
         }
     },
     "options": {

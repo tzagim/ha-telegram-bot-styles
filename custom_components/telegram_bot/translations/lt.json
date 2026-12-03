@@ -192,21 +192,6 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} n\u0117ra \u012fkrautas"
         },
-        "failed_to_load_url": {
-            "message": "Nepavyko \u012fkelti URL: {error}"
-        },
-        "failed_to_load_url_empty": {
-            "message": "Nepavyko \u012fkelti URL: serveris nepateik\u0117 joki\u0173 duomen\u0173."
-        },
-        "failed_to_load_url_status": {
-            "message": "Nepavyko \u012fkelti URL: serveris atsak\u0117 b\u016bsenos kodu {status_code}."
-        },
-        "file_not_found": {
-            "message": "Failas {file_path} neegzistuoja."
-        },
-        "file_permission_denied": {
-            "message": "Nepavyksta nuskaityti failo {file_path}: leidimas atmestas."
-        },
         "invalid_api_key": {
             "message": "Telegram roboto API prieigos raktas negalioja."
         },
@@ -245,27 +230,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Atnaujinkite visus paveiktus automatizavimus ir scenarijus, kad pa\u0161alintum\u0117te parametr\u0105 'timeout', tada pasirinkite **Pateikti**, kad i\u0161spr\u0119stum\u0117te \u0161i\u0105 problem\u0105.\n\nNebenaudojamas parametras paskutin\u012f kart\u0105 buvo matytas `{action}`veiksmas, kil\u0119s i\u0161 `{action_origin}`.",
-                        "title": "Parametras 'timeout' skirtas {integration_title} yra pa\u0161alinamas"
-                    }
-                }
-            },
-            "title": "Parametras 'timeout' skirtas {integration_title} yra pa\u0161alinamas"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Parametras \u201etarget\u201c nebenaudojamas. Tur\u0117tum\u0117te atnaujinti visas automatizavimo priemones ir scenarijus, kurie naudoja \u0161\u012f parametr\u0105 Telegram roboto veiksmuose. Naudokite 'entity_id', kad nurodytum\u0117te Telegram roboto prane\u0161amus objektus, arba 'chat_id', kad pakeistum\u0117te 'target'.\n\nNor\u0117dami i\u0161spr\u0119sti \u0161i\u0105 problem\u0105,\n1. Eikite \u012f `{action_origin}`.\n1. Atnaujinkite ' {action}`veiksm\u0105, naudodami vien\u0105 i\u0161 \u0161i\u0173 metod\u0173:\n - I\u0161trinkite parametr\u0105 'target' ir prid\u0117kite nauj\u0105 parametr\u0105 'entity_id', kad nurodytum\u0117te [Telegram bot notify entities]({telegram_bot_entities_url}).\n - Pakeiskite parametr\u0105 `target` \u012f `chat_id`.\n1. Pasirinkite **Pateikti**, kad i\u0161spr\u0119stum\u0117te \u0161i\u0105 problem\u0105.\n\n**Seno veiksmo pavyzdys:**\n{example_old}\n\n**Naujo veiksmo pavyzdys (naudojant prane\u0161im\u0173 objektus):**\n{example_new_entity_id}\n\n**Naujo veiksmo pavyzdys (`target` pakei\u010diant \u012f `chat_id`):**\n{example_new_chat_id}",
-                        "title": "Parametras 'taikinys', skirtas {integration_title} yra pa\u0161alinamas"
-                    }
-                }
-            },
-            "title": "Parametras 'taikinys', skirtas {integration_title} yra pa\u0161alinamas"
+        "deprecated_verify_ssl_default": {
+            "description": "Telegram robotas band\u0117 atsisi\u0173sti fail\u0105 i\u0161 {url}, bet nepavyko patikrinti to serverio SSL sertifikato.\n\nVeiksmas nenustato parinkties **Patvirtinti SSL**, tod\u0117l Home Assistant band\u0117 atsisi\u0173sti dar kart\u0105 nepatikrinusi sertifikato. \u0160is atsarginis variantas bus pa\u0161alintas b\u016bsimoje versijoje, tod\u0117l veiksmas nepavyks.\n\nNor\u0117dami i\u0161spr\u0119sti \u0161i\u0105 problem\u0105, pataisykite serverio SSL sertifikat\u0105. Be patvirtinimo bet kas, kas gali perimti ry\u0161\u012f, gali apsimesti serveriu, nuskaityti veiksme nustatytus prisijungimo duomenis ir pakeisti fail\u0105. Jei sutinkate su \u0161ia rizika, pavyzd\u017eiui, jei tai serveris j\u016bs\u0173 tinkle, veiksmuose, kurie i\u0161 jo atsisiun\u010dia, nustatykite `verify_ssl: false` (naudotojo s\u0105sajos **URL parinktys**). Tada paleiskite Home Assistant i\u0161 naujo, kad i\u0161spr\u0119stum\u0117te \u0161i\u0105 problem\u0105.",
+            "title": "Telegram roboto veiksmas atsisiun\u010diamas i\u0161 serverio su nepatvirtintu SSL sertifikatu"
         }
     },
     "options": {

@@ -163,9 +163,6 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} is not loaded"
         },
-        "failed_to_load_url": {
-            "message": "Failed to load URL: {error}"
-        },
         "invalid_chat_ids": {
             "message": "Invalid chat IDs: {chat_ids}. Please configure the chat IDs for {bot_name}."
         },
@@ -192,28 +189,6 @@
         },
         "multiple_errors": {
             "message": "Action failed with multiple errors.\n{errors}"
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "The `timeout` parameter for {integration_title} is being removed"
-                    }
-                }
-            },
-            "title": "The `timeout` parameter for {integration_title} is being removed"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "The `target` parameter for {integration_title} is being removed"
-                    }
-                }
-            },
-            "title": "The `target` parameter for {integration_title} is being removed"
         }
     },
     "options": {

@@ -189,9 +189,6 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} n'est pas charg\u00e9"
         },
-        "failed_to_load_url": {
-            "message": "\u00c9chec du chargement de l'URL\u00a0: {error}"
-        },
         "invalid_chat_ids": {
             "message": "Identifiants de discussion invalides\u00a0: {chat_ids}. Veuillez configurer les identifiants de discussion pour {bot_name}."
         },
@@ -218,28 +215,6 @@
         },
         "multiple_errors": {
             "message": "L'action a \u00e9chou\u00e9 avec plusieurs erreurs.\n{errors}"
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "Le param\u00e8tre `timeout` de {integration_title} va \u00eatre supprim\u00e9"
-                    }
-                }
-            },
-            "title": "Le param\u00e8tre `timeout` de {integration_title} va \u00eatre supprim\u00e9"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "Le param\u00e8tre `target` pour {integration_title} est en cours de suppression"
-                    }
-                }
-            },
-            "title": "Le param\u00e8tre `target` pour {integration_title} est en cours de suppression"
         }
     },
     "options": {

@@ -77,15 +77,6 @@
         }
     },
     "exceptions": {
-        "failed_to_load_file": {
-            "message": "{file_path} fitxeroa kargatzeak huts egin du."
-        },
-        "failed_to_load_url_empty": {
-            "message": "URL-a kargatzeak huts egin du: zerbitzariak ez du daturik bueltatu."
-        },
-        "failed_to_load_url_status": {
-            "message": "URL-a kargatzeak huts egin du: zerbitzariak {status_code} egoera kodearekin erantzun du."
-        },
         "invalid_notify_entity": {
             "message": "Jakinarazpen entitate baliogabea: {entity_id}"
         },
@@ -94,28 +85,6 @@
         },
         "multiple_errors": {
             "message": "Ekintzak zenbait errorekin huts egin du.\n{errors}"
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "{integration_title}-en `timeout` parametroa kentzen ari da"
-                    }
-                }
-            },
-            "title": "{integration_title}-en `timeout` parametroa kentzen ari da"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "{integration_title}-en `target` parametroa kentzen ari da"
-                    }
-                }
-            },
-            "title": "{integration_title}-en `target` parametroa kentzen ari da"
         }
     },
     "options": {

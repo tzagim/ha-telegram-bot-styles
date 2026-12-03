@@ -192,23 +192,14 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} wurde nicht geladen"
         },
-        "failed_to_load_file": {
-            "message": "Die Datei {file_path} konnte nicht geladen werden."
-        },
         "failed_to_load_url": {
-            "message": "URL konnte nicht geladen werden: {error}"
+            "message": "{url} konnte nicht geladen werden: {error}"
         },
         "failed_to_load_url_empty": {
-            "message": "URL konnte nicht geladen werden: Der Server hat keine Daten zur\u00fcckgegeben."
+            "message": "{url} konnte nicht geladen werden: Der Server hat keine Daten zur\u00fcckgegeben."
         },
         "failed_to_load_url_status": {
-            "message": "URL konnte nicht geladen werden: Der Server antwortete mit Statuscode {status_code}."
-        },
-        "file_not_found": {
-            "message": "Datei {file_path} existiert nicht."
-        },
-        "file_permission_denied": {
-            "message": "Datei {file_path} kann nicht gelesen werden: Zugriff verweigert."
+            "message": "{url} konnte nicht geladen werden: Der Server antwortete mit Statuscode {status_code}."
         },
         "invalid_api_key": {
             "message": "Das API-Token des Telegram-Bots ist ung\u00fcltig."
@@ -248,27 +239,9 @@
         }
     },
     "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Aktualisiere alle betroffenen Automationen und Skripte, um den `timeout`-Parameter zu entfernen, und w\u00e4hle anschlie\u00dfend **OK**, um dieses Problem zu beheben. \n \nDer veraltete Parameter wurde zuletzt in der `{action}`-Aktion gesehen, die von `{action_origin}` kommt.",
-                        "title": "Der `timeout`-Parameter f\u00fcr {integration_title} wird entfernt"
-                    }
-                }
-            },
-            "title": "Der `timeout`-Parameter f\u00fcr {integration_title} wird entfernt"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Der Parameter `target` ist veraltet. Aktualisiere alle Automationen und Skripte, die diesen Parameter in Telegram-Bot-Aktionen verwenden. Verwende `entity_id`, um Benachrichtigungsentit\u00e4ten f\u00fcr den Telegram-Bot anzugeben, oder `chat_id` anstelle von `target`.\n\nUm dieses Problem zu beheben:\n1. Gehe zu `{action_origin}`. \n2. Aktualisiere die `{action}`-Aktion mit einer der folgenden Methoden: \n - L\u00f6sche den Parameter `target` und f\u00fcge den neuen Parameter `entity_id` hinzu, um [Telegram-Bot-Benachrichtigungsentit\u00e4ten]({telegram_bot_entities_url}) festzulegen. \n - Ersetze den Parameter `target` durch `chat_id`. \n3. W\u00e4hle **OK**, um dieses Problem zu beheben. \n\n**Beispiel f\u00fcr die alte Aktion:**\n{example_old}\n\n**Beispiel f\u00fcr eine neue Aktion (unter Verwendung von Benachrichtigungsentit\u00e4ten):**\n{example_new_entity_id}\n\n**Beispiel f\u00fcr eine neue Aktion (`target` durch `chat_id` ersetzt):**\n{example_new_chat_id}",
-                        "title": "Der `target`-Parameter f\u00fcr {integration_title} wird entfernt"
-                    }
-                }
-            },
-            "title": "Der `target`-Parameter f\u00fcr {integration_title} wird entfernt"
+        "deprecated_verify_ssl_default": {
+            "description": "Eine Telegram-Bot-Aktion hat versucht, eine Datei von {url} herunterzuladen, doch das SSL-Zertifikat dieses Servers konnte nicht \u00fcberpr\u00fcft werden.\n\nDa in der Aktion die Option **SSL \u00fcberpr\u00fcfen** nicht eingestellt ist, hat Home Assistant den Download erneut versucht, ohne das Zertifikat zu \u00fcberpr\u00fcfen. Diese Ausweichm\u00f6glichkeit wird in einer zuk\u00fcnftigen Version entfernt, und die Aktion wird dann fehlschlagen.\n\nUm dieses Problem zu beheben, korrigiere das SSL-Zertifikat des Servers. Ohne \u00dcberpr\u00fcfung kann jeder, der die Verbindung abfangen kann, sich als der Server ausgeben, die in der Aktion festgelegten Anmeldedaten auslesen und die Datei ersetzen. Wenn du dieses Risiko in Kauf nimmst \u2013 beispielsweise bei einem Server in deinem eigenen Netzwerk \u2013, setze stattdessen in den Aktionen, die von diesem Server herunterladen, `verify_ssl: false` (unter **URL-Optionen** in der Benutzeroberfl\u00e4che). Starte anschlie\u00dfend Home Assistant neu, um dieses Problem zu beheben.",
+            "title": "Telegram-Bot-Aktion l\u00e4dt von einem Server mit nicht verifizierten SSL-Zertifikat"
         }
     },
     "options": {

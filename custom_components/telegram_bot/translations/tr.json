@@ -192,21 +192,6 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} y\u00fcklenmedi"
         },
-        "failed_to_load_url": {
-            "message": "URL y\u00fcklenemedi: {error}"
-        },
-        "failed_to_load_url_empty": {
-            "message": "URL y\u00fcklenemedi: sunucu herhangi bir veri d\u00f6nd\u00fcrmedi."
-        },
-        "failed_to_load_url_status": {
-            "message": "URL y\u00fcklenemedi: sunucu, {status_code} durum koduyla yan\u0131t verdi."
-        },
-        "file_not_found": {
-            "message": "{file_path} dosyas\u0131 mevcut de\u011fil."
-        },
-        "file_permission_denied": {
-            "message": "{file_path} dosyas\u0131n\u0131 okuyam\u0131yor: izin reddedildi."
-        },
         "invalid_chat_ids": {
             "message": "Ge\u00e7ersiz sohbet kimlikleri: {chat_ids}L\u00fctfen sohbet kimliklerini yap\u0131land\u0131r\u0131n {bot_name}."
         },
@@ -236,28 +221,6 @@
         },
         "no_file_path": {
             "message": "Telegram, istenen dosya i\u00e7in bir yol d\u00f6nd\u00fcrmedi."
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "`timeout` parametresi {integration_title} kald\u0131r\u0131l\u0131yor"
-                    }
-                }
-            },
-            "title": "`timeout` parametresi {integration_title} kald\u0131r\u0131l\u0131yor"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "title": "{integration_title} i\u00e7in `hedef` parametresi kald\u0131r\u0131l\u0131yor"
-                    }
-                }
-            },
-            "title": "{integration_title} i\u00e7in `hedef` parametresi kald\u0131r\u0131l\u0131yor"
         }
     },
     "options": {

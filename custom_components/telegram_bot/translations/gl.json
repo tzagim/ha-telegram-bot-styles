@@ -192,24 +192,6 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} non est\u00e1 cargado"
         },
-        "failed_to_load_file": {
-            "message": "Non se puido cargar o ficheiro {file_path}."
-        },
-        "failed_to_load_url": {
-            "message": "Non se puido cargar o URL: {error}"
-        },
-        "failed_to_load_url_empty": {
-            "message": "Non se puido cargar o URL: o servidor non devolveu datos."
-        },
-        "failed_to_load_url_status": {
-            "message": "Non se puido cargar o URL: o servidor respondeu co c\u00f3digo de estado {status_code}."
-        },
-        "file_not_found": {
-            "message": "O ficheiro {file_path} non existe."
-        },
-        "file_permission_denied": {
-            "message": "Non se pode ler o ficheiro {file_path}: permiso denegado."
-        },
         "invalid_api_key": {
             "message": "O token da API do bot de Telegram non \u00e9 v\u00e1lido."
         },
@@ -245,30 +227,6 @@
         },
         "platform_setup_failed": {
             "message": "Non se puido configurar o bot de Telegram."
-        }
-    },
-    "issues": {
-        "deprecated_timeout_parameter": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "Actualiza todas as automatizaci\u00f3ns e scripts afectados para eliminar o par\u00e1metro `timeout` e despois selecciona **Enviar** para resolver este problema.\n\nO par\u00e1metro obsoleto viuse por \u00faltima vez na acci\u00f3n `{action}` procedente de `{action_origin}`.",
-                        "title": "Vaise eliminar o par\u00e1metro `timeout` de {integration_title}"
-                    }
-                }
-            },
-            "title": "Vaise eliminar o par\u00e1metro `timeout` de {integration_title}"
-        },
-        "migrate_chat_ids_in_target": {
-            "fix_flow": {
-                "step": {
-                    "confirm": {
-                        "description": "O par\u00e1metro `target` vaise retirar. Deber\u00edas actualizar as automatizaci\u00f3ns e scripts que usen ese par\u00e1metro nas acci\u00f3ns de Telegram bot. Usa `entity_id` para indicar entidades de notificaci\u00f3n de Telegram bot ou `chat_id` para substitu\u00edr `target`.\n\nPara resolver este problema:\n1. Vai a `{action_origin}`.\n1. Actualiza a acci\u00f3n `{action}` cun dos seguintes m\u00e9todos:\n    - Elimina o par\u00e1metro `target` e engade o novo par\u00e1metro `entity_id` para indicar [entidades de notificaci\u00f3n de Telegram bot]({telegram_bot_entities_url}).\n    - Substit\u00fae o par\u00e1metro `target` por `chat_id`.\n1. Selecciona **Enviar** para resolver este problema.\n\n**Exemplo de acci\u00f3n antiga:**\n{example_old}\n\n**Exemplo de acci\u00f3n nova (con entidades de notificaci\u00f3n):**\n{example_new_entity_id}\n\n**Exemplo de acci\u00f3n nova (substitu\u00edndo `target` por `chat_id`):**\n{example_new_chat_id}",
-                        "title": "Vaise eliminar o par\u00e1metro `target` de {integration_title}"
-                    }
-                }
-            },
-            "title": "Vaise eliminar o par\u00e1metro `target` de {integration_title}"
         }
     },
     "options": {

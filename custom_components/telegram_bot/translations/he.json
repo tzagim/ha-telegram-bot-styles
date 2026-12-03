@@ -188,9 +188,6 @@
     "entry_not_loaded": {
       "message": "{telegram_bot} לא נטען"
     },
-    "failed_to_load_url": {
-      "message": "טעינת כתובת האתר נכשלה: {error}"
-    },
     "invalid_chat_ids": {
       "message": "מזהי צ'אט לא חוקיים: {chat_ids}. נא להגדיר את מזהי הצ'אט עבור {bot_name}."
     },
@@ -223,28 +220,6 @@
     },
     "invalid_inline_keyboard_style": {
       "message": "סגנון כפתור לא תקין \"{style}\". הערכים האפשריים: {valid_styles}."
-    }
-  },
-  "issues": {
-    "deprecated_timeout_parameter": {
-      "fix_flow": {
-        "step": {
-          "confirm": {
-            "title": "הפרמטר `timeout` עבור {integration_title} מוסר"
-          }
-        }
-      },
-      "title": "הפרמטר `timeout` עבור {integration_title} מוסר"
-    },
-    "migrate_chat_ids_in_target": {
-      "fix_flow": {
-        "step": {
-          "confirm": {
-            "title": "הפרמטר `target` עבור {integration_title} מוסר"
-          }
-        }
-      },
-      "title": "הפרמטר `target` עבור {integration_title} מוסר"
     }
   },
   "options": {
