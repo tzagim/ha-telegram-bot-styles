@@ -131,9 +131,9 @@ VALID_INLINE_KEYBOARD_BUTTON_STYLES = {"primary", "success", "danger"}
 
 def _make_styled_button(entry: dict[str, Any]) -> InlineKeyboardButton:
     """Build one button from {"text", "callback_data" | "url", "style"}."""
-    text = entry.get(ATTR_TEXT)
+    text = entry.get("text")
     style = entry.get("style")
-    url = entry.get(ATTR_URL)
+    url = entry.get("url")
     data = entry.get("callback_data")
     if style is not None and style not in VALID_INLINE_KEYBOARD_BUTTON_STYLES:
         raise ServiceValidationError(
