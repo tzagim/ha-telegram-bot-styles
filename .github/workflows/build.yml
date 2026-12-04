@@ -45,6 +45,14 @@ jobs:
           fi
           python3 -m compileall -q custom_components/telegram_bot
 
+      - name: Check for undefined names
+        run: |
+          python3 -m pip install --quiet pyflakes
+          if python3 -m pyflakes custom_components/telegram_bot | grep "undefined name"; then
+            echo "::error::The patched code uses names that are not defined in this Home Assistant version"
+            exit 1
+          fi
+
       - name: Check whether this release already exists
         id: exists
         env:
