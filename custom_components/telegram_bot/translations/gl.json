@@ -192,6 +192,15 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} non est\u00e1 cargado"
         },
+        "failed_to_load_url": {
+            "message": "Non se puido cargar {url}: {error}"
+        },
+        "failed_to_load_url_empty": {
+            "message": "Non se puido cargar {url}: o servidor non devolveu datos."
+        },
+        "failed_to_load_url_status": {
+            "message": "Non se puido cargar {url}: o servidor respondeu co c\u00f3digo de estado {status_code}."
+        },
         "invalid_api_key": {
             "message": "O token da API do bot de Telegram non \u00e9 v\u00e1lido."
         },
@@ -227,6 +236,12 @@
         },
         "platform_setup_failed": {
             "message": "Non se puido configurar o bot de Telegram."
+        }
+    },
+    "issues": {
+        "deprecated_verify_ssl_default": {
+            "description": "Unha acci\u00f3n do bot de Telegram tentou descargar un ficheiro de {url}, pero non se puido verificar o certificado SSL dese servidor.\n\nA acci\u00f3n non define a opci\u00f3n **Verificar SSL**, as\u00ed que Home Assistant tentou de novo a descarga sen verificar o certificado. Esta alternativa eliminarase nunha versi\u00f3n futura e a acci\u00f3n fallar\u00e1 ent\u00f3n.\n\nPara resolvelo, corrixe o certificado SSL do servidor. Sen verificaci\u00f3n, calquera que poida interceptar a conexi\u00f3n pode facerse pasar polo servidor, ler as credenciais definidas na acci\u00f3n e substitu\u00edr o ficheiro. Se aceptas ese risco, por exemplo para un servidor da t\u00faa propia rede, no seu lugar define `verify_ssl: false` nas acci\u00f3ns que descargan del (en **Opci\u00f3ns do URL** na interface). Despois reinicia Home Assistant para que desapareza este problema.",
+            "title": "Unha acci\u00f3n do bot de Telegram descarga desde un servidor cun certificado SSL sen verificar"
         }
     },
     "options": {

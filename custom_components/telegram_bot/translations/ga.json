@@ -228,6 +228,12 @@
             "message": "Theip ar shocr\u00fa an r\u00f3bait Telegram."
         }
     },
+    "issues": {
+        "deprecated_verify_ssl_default": {
+            "description": "Rinne gn\u00edomh \u00f3 r\u00f3bat Telegram iarracht comhad a \u00edosl\u00f3d\u00e1il \u00f3 {url}, ach n\u00edorbh fh\u00e9idir deimhni\u00fa SSL an fhreastala\u00ed sin a fh\u00edor\u00fa.\n\nN\u00edl an rogha **F\u00edoraigh SSL** socraithe ag an ngn\u00edomh, mar sin rinne Home Assistant iarracht an comhad a \u00edosl\u00f3d\u00e1il ar\u00eds gan an deimhni\u00fa a fh\u00edor\u00fa. Bainfear an socr\u00fa c\u00faltaca seo amach i leagan amach anseo, agus teipfidh ar an ngn\u00edomh ag an bpointe sin.\n\nChun \u00e9 seo a r\u00e9iteach, ceartaigh deimhni\u00fa SSL an fhreastala\u00ed. Gan f\u00edor\u00fa, d\u2019fh\u00e9adfadh aon duine a \u00e9ir\u00edonn leis an nasc a thascradh ligean air gurb \u00e9 an freastala\u00ed \u00e9, na dinti\u00fair at\u00e1 socraithe sa ghn\u00edomh a l\u00e9amh, agus an comhad a athshol\u00e1thar. M\u00e1 ghlacann t\u00fa leis an riosca sin \u2014 mar shampla, i gc\u00e1s freastala\u00ed at\u00e1 ar do l\u00edonra f\u00e9in \u2014 socraigh `verify_ssl: false` sna gn\u00edomhartha a dh\u00e9anann \u00edosl\u00f3d\u00e1lacha \u00f3n bhfreastala\u00ed sin (faoi **Roghanna URL** sa chomh\u00e9adan \u00fas\u00e1ideora). Ansin, atosaigh Home Assistant chun an fhadhb seo a r\u00e9iteach.",
+            "title": "\u00cdosl\u00f3d\u00e1lann gn\u00edomh r\u00f3bait Telegram \u00f3 fhreastala\u00ed a bhfuil teastas SSL neamhfh\u00edoraithe aige."
+        }
+    },
     "options": {
         "step": {
             "init": {
