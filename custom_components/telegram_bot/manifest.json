@@ -25,6 +25,6 @@
   "requirements": [
     "python-telegram-bot[socks]==22.7"
   ],
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "issue_tracker": "https://github.com/tzagim/ha-telegram-bot-styles/issues"
 }
