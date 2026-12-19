@@ -27,7 +27,7 @@
                     "platform": "Plattform"
                 },
                 "data_description": {
-                    "platform": "Implementering av Telegram-bot"
+                    "platform": "Telegram-botens driftl\u00e4ge"
                 },
                 "description": "Konfigurera om Telegram-bot",
                 "sections": {
@@ -37,7 +37,7 @@
                             "proxy_url": "Proxy-URL"
                         },
                         "data_description": {
-                            "api_endpoint": "API-serverns slutpunkt f\u00f6r Telegram-boten.\nOm du byter tillbaka till standardinst\u00e4llningen **sp\u00e4rras boten i 10 minuter**.\nStandardv\u00e4rde: `{default_api_endpoint}`.",
+                            "api_endpoint": "Slutpunkt f\u00f6r Telegram-botens API-server.\nBoten kommer att **sp\u00e4rras i 10 minuter** om du \u00e5terg\u00e5r till standardinst\u00e4llningen.\nStandard: `{default_api_endpoint}`.",
                             "proxy_url": "Proxy-URL om du anv\u00e4nder en proxy. Du kan \u00e4ven ange anv\u00e4ndarnamn och l\u00f6senord.\n({socks_url})"
                         },
                         "name": "Ytterligare inst\u00e4llningar"
@@ -52,7 +52,7 @@
                 },
                 "data_description": {
                     "api_key": "API-token f\u00f6r din bot.",
-                    "platform": "Implementering av Telegram-bot"
+                    "platform": "Telegram-botens driftl\u00e4ge"
                 },
                 "description": "F\u00f6lj dessa steg f\u00f6r att skapa en Telegram-bot:\n\n1. \u00d6ppna Telegram och starta en chatt med [{botfather_username}]({botfather_url}).\n1. Skicka kommandot `/newbot`.\n1. F\u00f6lj instruktionerna f\u00f6r att skapa din bot och h\u00e4mta dess API-token.",
                 "sections": {
@@ -312,7 +312,7 @@
         "platforms": {
             "options": {
                 "broadcast": "Uts\u00e4ndning",
-                "polling": "Polling",
+                "polling": "Pollning",
                 "webhooks": "Webhooks"
             }
         }

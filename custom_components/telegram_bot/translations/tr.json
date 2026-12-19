@@ -192,6 +192,18 @@
         "entry_not_loaded": {
             "message": "{telegram_bot} y\u00fcklenmedi"
         },
+        "failed_to_load_url": {
+            "message": "Y\u00fckleme ba\u015far\u0131s\u0131z oldu {url} : {error}"
+        },
+        "failed_to_load_url_empty": {
+            "message": "{url} \u00f6\u011fesi y\u00fcklenemedi: sunucu herhangi bir veri d\u00f6nd\u00fcrmedi."
+        },
+        "failed_to_load_url_status": {
+            "message": "{url} \u00f6\u011fesi y\u00fcklenemedi: sunucu, {status_code} durum koduyla yan\u0131t verdi."
+        },
+        "invalid_api_key": {
+            "message": "Telegram bot API belirteci ge\u00e7ersiz."
+        },
         "invalid_chat_ids": {
             "message": "Ge\u00e7ersiz sohbet kimlikleri: {chat_ids}L\u00fctfen sohbet kimliklerini yap\u0131land\u0131r\u0131n {bot_name}."
         },
@@ -221,6 +233,9 @@
         },
         "no_file_path": {
             "message": "Telegram, istenen dosya i\u00e7in bir yol d\u00f6nd\u00fcrmedi."
+        },
+        "platform_setup_failed": {
+            "message": "Telegram botu kurulumu ba\u015far\u0131s\u0131z oldu."
         }
     },
     "issues": {
