@@ -14,18 +14,24 @@ on:
       - "patches/**"
       - "overlay/**"
       - "scripts/**"
+      - "tests/**"
 
 permissions:
-  contents: write
-  issues: write
+  contents: read
 
 concurrency:
   group: build
   cancel-in-progress: false
 
 jobs:
+  # Installs and runs third-party packages, so it gets no write access.
   build:
+    name: Build and test
     runs-on: ubuntu-latest
+    outputs:
+      ha_version: ${{ steps.build.outputs.ha_version }}
+      tag: ${{ steps.build.outputs.tag }}
+      exists: ${{ steps.exists.outputs.exists }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -35,6 +41,8 @@ jobs:
 
       - name: Build patched integration
         id: build
+        # Explicit bash turns on pipefail; otherwise tee hides a failed build.
+        shell: bash
         env:
           HA_VERSION: ${{ inputs.ha_version }}
         run: |
@@ -65,12 +73,38 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The hourly run tests only a new version; a push or a manual run always tests.
+      - name: Test the patched integration
+        if: steps.exists.outputs.exists == 'false' || github.event_name != 'schedule'
+        run: |
+          python3 scripts/run_tests.py --requirements > "$RUNNER_TEMP/requirements.txt"
+          python3 -m pip install --quiet -r "$RUNNER_TEMP/requirements.txt"
+          python3 scripts/run_tests.py
+
+  release:
+    name: Release
+    needs: build
+    if: needs.build.outputs.exists == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Build the tested version again
+        env:
+          HA_VERSION: ${{ needs.build.outputs.ha_version }}
+        run: python3 -I scripts/build.py --ha-version "$HA_VERSION"
+
       - name: Commit, tag and release
-        if: steps.exists.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.build.outputs.tag }}
-          HA: ${{ steps.build.outputs.ha_version }}
+          TAG: ${{ needs.build.outputs.tag }}
+          HA: ${{ needs.build.outputs.ha_version }}
         run: |
           find custom_components -name __pycache__ -type d -prune -exec rm -rf {} +
           git config user.name "github-actions[bot]"
@@ -84,15 +118,23 @@ jobs:
 
           Requires Home Assistant $HA or newer."
 
+  report:
+    name: Report a failure
+    needs: [build, release]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
       - name: Open an issue if the build failed
-        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -z "$(gh issue list --state open --label build-failed --json number --jq '.[].number')" ]; then
             gh label create build-failed --color B60205 --force
             gh issue create --label build-failed \
               --title "Automatic build failed" \
-              --body "The upstream code probably changed and the patch no longer applies. Log: $RUN_URL"
+              --body "The new version was not released: the patch no longer applies to the upstream code, or a test failed. Log: $RUN_URL"
           fi
