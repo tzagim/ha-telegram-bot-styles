@@ -364,10 +364,6 @@
                     "description": "Elenco di righe di comandi, separati da virgole, per creare una tastiera in linea personalizzata con pulsanti e dati di richiamo associati.",
                     "name": "Tastiera in linea"
                 },
-                "message": {
-                    "description": "Corpo del messaggio della notifica.",
-                    "name": "Messaggio"
-                },
                 "message_id": {
                     "description": "ID del messaggio da modificare.",
                     "name": "ID messaggio"

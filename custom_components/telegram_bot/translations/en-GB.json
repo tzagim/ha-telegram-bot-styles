@@ -385,10 +385,6 @@
                     "description": "List of rows of commands, comma-separated, to make a custom inline keyboard with buttons with associated callback data.",
                     "name": "Inline keyboard"
                 },
-                "message": {
-                    "description": "Message body of the notification.",
-                    "name": "Message"
-                },
                 "message_id": {
                     "description": "ID of the message to edit.",
                     "name": "Message ID"

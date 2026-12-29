@@ -449,8 +449,8 @@
                     "name": "Inline-tangentbord"
                 },
                 "message": {
-                    "description": "Meddelandetexten i aviseringen.",
-                    "name": "Meddelande"
+                    "description": "[%key_id:349730739%]",
+                    "name": "[%key_id:349730740%]"
                 },
                 "message_id": {
                     "description": "ID f\u00f6r det meddelande som ska redigeras.",
@@ -461,7 +461,7 @@
                     "name": "Tolkningsl\u00e4ge"
                 },
                 "title": {
-                    "description": "Valfri titel f\u00f6r aviseringen. S\u00e4tts samman som %title\n%message.",
+                    "description": "Valfri titel f\u00f6r aviseringen. S\u00e4tts samman som \u201d%title\\n%message\u201d.",
                     "name": "Titel"
                 }
             },
@@ -636,7 +636,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -694,7 +694,7 @@
                     "name": "Aviseringsm\u00e5l"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 }
             },
@@ -749,7 +749,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -827,7 +827,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "reply_to_message_id": {
@@ -866,7 +866,7 @@
                     "name": "Media"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -929,7 +929,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -941,7 +941,7 @@
                     "name": "Svara p\u00e5 meddelande-ID"
                 },
                 "title": {
-                    "description": "Valfri titel f\u00f6r aviseringen. S\u00e4tts samman som %title\n%message.",
+                    "description": "Valfri titel f\u00f6r aviseringen. S\u00e4tts samman som \u201d%title\\n%message\u201d.",
                     "name": "Rubrik"
                 }
             },
@@ -976,7 +976,7 @@
                     "name": "Meddelande"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -1035,7 +1035,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -1101,7 +1101,7 @@
                     "name": "\u00c4r anonym"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "open_period": {
@@ -1168,7 +1168,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "password": {
@@ -1250,7 +1250,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "parse_mode": {
@@ -1332,7 +1332,7 @@
                     "name": "Meddelandetagg"
                 },
                 "message_thread_id": {
-                    "description": "Unik identifierare f\u00f6r forumets m\u00e5lmeddelandetr\u00e5d (\u00e4mne); Endast f\u00f6r forumets supergrupper.",
+                    "description": "Unikt ID f\u00f6r meddelandetr\u00e5den (\u00e4mnet) i forumet som meddelandet ska skickas till. G\u00e4ller endast forum i supergrupper.",
                     "name": "Meddelandetr\u00e5ds-ID"
                 },
                 "password": {

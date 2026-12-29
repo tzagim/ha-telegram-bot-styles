@@ -448,10 +448,6 @@
                     "description": "Lijst van rijen met commando's, kommagescheiden, om een aangepast inline toetsenbord te maken met knoppen met bijbehorende callback-data.",
                     "name": "Inline toetsenbord"
                 },
-                "message": {
-                    "description": "Berichttekst van de notificatie.",
-                    "name": "Bericht"
-                },
                 "message_id": {
                     "description": "Leestime-out",
                     "name": "Bericht-ID"

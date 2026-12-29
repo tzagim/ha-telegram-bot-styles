@@ -421,10 +421,6 @@
                     "description": "Liste de rang\u00e9es de commandes, s\u00e9par\u00e9es par des virgules, pour cr\u00e9er un clavier en ligne personnalis\u00e9 avec des boutons associ\u00e9s \u00e0 des donn\u00e9es de rappel (callback).",
                     "name": "Clavier en ligne"
                 },
-                "message": {
-                    "description": "Corps du message de la notification.",
-                    "name": "Message"
-                },
                 "message_id": {
                     "description": "ID du message \u00e0 modifier.",
                     "name": "ID du message"

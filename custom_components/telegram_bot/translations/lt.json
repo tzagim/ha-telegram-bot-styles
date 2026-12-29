@@ -439,10 +439,6 @@
                     "description": "Komand\u0173 eilu\u010di\u0173, atskirt\u0173 kableliais, s\u0105ra\u0161as, kad b\u016bt\u0173 sukurta tinkinta eilutin\u0117 klaviat\u016bra su mygtukais su susijusiais atgalinio skambinimo duomenimis.",
                     "name": "Inline klaviat\u016bra"
                 },
-                "message": {
-                    "description": "Prane\u0161imo tekstas.",
-                    "name": "Prane\u0161imas"
-                },
                 "message_id": {
                     "description": "Redaguotino prane\u0161imo ID.",
                     "name": "Prane\u0161imo ID"

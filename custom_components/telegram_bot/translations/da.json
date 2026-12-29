@@ -1,23 +1,1405 @@
 {
+    "config": {
+        "abort": {
+            "already_configured": "Tjenesten er allerede konfigureret"
+        },
+        "error": {
+            "bot_logout_failed": "Kunne ikke logge Telegram-botten ud. Pr\u00f8v igen senere.",
+            "invalid_api_key": "Ugyldig API-n\u00f8gle",
+            "invalid_proxy_url": "{proxy_url_error}",
+            "invalid_trusted_networks": "Ugyldigt betroet netv\u00e6rk: {error_message}",
+            "invalid_url": "URL'en skal begynde med https",
+            "no_url_available": "Angiv en URL, da du ikke har konfigureret en ekstern URL i Home Assistant",
+            "telegram_error": "Fejl fra Telegram: {error_message}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "data": {
+                    "api_key": "API-n\u00f8gle"
+                },
+                "data_description": {
+                    "api_key": "Din bots API-token."
+                },
+                "title": "Godkend Telegram-botten igen"
+            },
+            "reconfigure": {
+                "data": {
+                    "platform": "Platform"
+                },
+                "data_description": {
+                    "platform": "V\u00e6lg, hvordan Telegram-botten skal fungere"
+                },
+                "description": "Genkonfigur\u00e9r Telegram-botten",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API-slutpunkt",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Serveradressen til Telegram Bot API.\nHvis du skifter tilbage til standardserveren, bliver botten **sp\u00e6rret i 10 minutter**.\nStandardv\u00e6rdien er `{default_api_endpoint}`.",
+                            "proxy_url": "Hvis du bruger en proxy, skal du angive dens URL, eventuelt med brugernavn og adgangskode.\n({socks_url})"
+                        },
+                        "name": "Flere indstillinger"
+                    }
+                },
+                "title": "Ops\u00e6tning af Telegram-botten"
+            },
+            "user": {
+                "data": {
+                    "api_key": "API-token",
+                    "platform": "Platform"
+                },
+                "data_description": {
+                    "api_key": "Din bots API-token.",
+                    "platform": "V\u00e6lg, hvordan Telegram-botten skal fungere"
+                },
+                "description": "S\u00e5dan opretter du en Telegram-bot:\n\n1. \u00c5bn Telegram, og start en chat med [{botfather_username}]({botfather_url}).\n1. Send kommandoen `/newbot`.\n1. F\u00f8lg vejledningen for at oprette din bot og f\u00e5 dit API-token.",
+                "sections": {
+                    "additional_settings": {
+                        "data": {
+                            "api_endpoint": "API-slutpunkt",
+                            "proxy_url": "Proxy-URL"
+                        },
+                        "data_description": {
+                            "api_endpoint": "Serveradressen til Telegram Bot API.\nN\u00e5r botten logger ud af standardserveren, kan den **f\u00f8rst logge ind p\u00e5 den igen efter 10 minutter**.\nStandard: `{default_api_endpoint}`.",
+                            "proxy_url": "Hvis du bruger en proxy, skal du angive dens URL, eventuelt med brugernavn og adgangskode.\n({socks_url})"
+                        },
+                        "name": "Flere indstillinger"
+                    }
+                }
+            },
+            "webhooks": {
+                "data": {
+                    "trusted_networks": "Betroede netv\u00e6rk",
+                    "url": "URL"
+                },
+                "data_description": {
+                    "trusted_networks": "Kommasepareret liste over netv\u00e6rk, som Telegrams servere m\u00e5 oprette forbindelse fra (ACL).\nStandard: 149.154.160.0/20, 91.108.4.0/22",
+                    "url": "Her kan du angive en anden ekstern URL end den, der er konfigureret i Home Assistant."
+                },
+                "title": "Netv\u00e6rksindstillinger for webhooks"
+            }
+        }
+    },
+    "config_subentries": {
+        "allowed_chat_ids": {
+            "abort": {
+                "already_configured": "Chatten er allerede konfigureret",
+                "entry_not_loaded": "{telegram_bot} er ikke indl\u00e6st"
+            },
+            "entry_type": "Tilladt chat-ID",
+            "error": {
+                "chat_not_found": "Chatten blev ikke fundet",
+                "telegram_error": "Fejl fra Telegram: {error_message}"
+            },
+            "initiate_flow": {
+                "user": "Tilf\u00f8j tilladt chat-ID"
+            },
+            "step": {
+                "user": {
+                    "data": {
+                        "chat_id": "Chat-ID"
+                    },
+                    "data_description": {
+                        "chat_id": "ID p\u00e5 den bruger eller gruppechat, som der kan sendes beskeder til."
+                    },
+                    "description": "Send f\u00f8rst en besked til din bot [{bot_username}]({bot_url}). Det er n\u00f8dvendigt, fordi Telegram ikke tillader, at bots starter chats med brugere.\n\nFind derefter dit chat-ID s\u00e5dan:\n\n1. \u00c5bn Telegram, og start en chat med [{id_bot_username}]({id_bot_url}).\n1. Send en besked til botten.\n1. Find dit chat-ID i feltet `ID` i bottens svar.\n\nSeneste chat: {most_recent_chat}",
+                    "title": "Tilf\u00f8j chat"
+                }
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "update_event": {
+                "name": "Opdateringsh\u00e6ndelse",
+                "state_attributes": {
+                    "args": {
+                        "name": "Modtagne kommandoargumenter"
+                    },
+                    "chat_id": {
+                        "name": "Chat-ID"
+                    },
+                    "command": {
+                        "name": "Modtaget kommando"
+                    },
+                    "data": {
+                        "name": "Modtaget callback-foresp\u00f8rgsel"
+                    },
+                    "date": {
+                        "name": "Dato og klokkesl\u00e6t for modtagelse"
+                    },
+                    "event_type": {
+                        "state": {
+                            "telegram_attachment": "Vedh\u00e6ftet fil modtaget",
+                            "telegram_callback": "Callback-foresp\u00f8rgsel modtaget",
+                            "telegram_command": "Kommando modtaget",
+                            "telegram_sent": "Besked sendt",
+                            "telegram_text": "Tekstbesked modtaget"
+                        }
+                    },
+                    "file_id": {
+                        "name": "ID p\u00e5 den modtagne fil"
+                    },
+                    "file_mime_type": {
+                        "name": "Den modtagne fils MIME-type"
+                    },
+                    "file_name": {
+                        "name": "Navn p\u00e5 den modtagne fil"
+                    },
+                    "file_size": {
+                        "name": "Den modtagne fils st\u00f8rrelse i byte"
+                    },
+                    "from_first": {
+                        "name": "Afsenderens fornavn"
+                    },
+                    "from_last": {
+                        "name": "Afsenderens efternavn"
+                    },
+                    "id": {
+                        "name": "ID"
+                    },
+                    "message_id": {
+                        "name": "ID p\u00e5 den sendte besked"
+                    },
+                    "message_tag": {
+                        "name": "Tag p\u00e5 den sendte besked"
+                    },
+                    "message_thread_id": {
+                        "name": "ID p\u00e5 den modtagne beskeds tr\u00e5d"
+                    },
+                    "text": {
+                        "name": "Modtaget beskedtekst eller ledsagetekst"
+                    },
+                    "user_id": {
+                        "name": "Afsenderens bruger-ID"
+                    }
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "action_failed": {
+            "message": "Handlingen mislykkedes. {error}"
+        },
+        "allowlist_external_dirs_error": {
+            "message": "Filstien er ikke angivet i allowlist_external_dirs."
+        },
+        "cannot_connect": {
+            "message": "Kunne ikke oprette forbindelse til Telegram."
+        },
+        "entry_not_loaded": {
+            "message": "{telegram_bot} er ikke indl\u00e6st"
+        },
+        "failed_to_load_url": {
+            "message": "Kunne ikke indl\u00e6se {url}: {error}"
+        },
+        "failed_to_load_url_empty": {
+            "message": "Kunne ikke indl\u00e6se {url}: serveren returnerede ingen data."
+        },
+        "failed_to_load_url_status": {
+            "message": "Kunne ikke indl\u00e6se {url}: serveren svarede med statuskode {status_code}."
+        },
+        "invalid_api_key": {
+            "message": "Telegram-bottens API-token er ugyldigt."
+        },
+        "invalid_chat_ids": {
+            "message": "Ugyldige chat-ID'er: {chat_ids}. Konfigur\u00e9r chat-ID'erne for {bot_name}."
+        },
+        "invalid_directory_path": {
+            "message": "Ugyldig mappesti: {directory_path}. Stien m\u00e5 ikke indeholde `~` eller `..`."
+        },
+        "invalid_file_name": {
+            "message": "Ugyldigt filnavn: {file_name}. Filnavnet m\u00e5 ikke indeholde `~`, `..`, `/` eller `\\`."
+        },
+        "invalid_inline_keyboard": {
+            "message": "Ugyldig v\u00e6rdi for inline-tastaturet. Brug kun tekststrenge eller lister."
+        },
+        "invalid_notify_entity": {
+            "message": "Ugyldig notifikationsentitet: {entity_id}"
+        },
+        "missing_allowed_chat_ids": {
+            "message": "Fandt ingen tilladte chat-ID'er. Tilf\u00f8j tilladte chat-ID'er for {bot_name}."
+        },
+        "missing_input": {
+            "message": "Der mangler en v\u00e6rdi for \u00bb{field}\u00ab."
+        },
+        "missing_notify_entities": {
+            "message": "Angiv mindst 1 notifikationsentitet."
+        },
+        "multiple_errors": {
+            "message": "Handlingen mislykkedes p\u00e5 grund af flere fejl.\n{errors}"
+        },
+        "no_file_path": {
+            "message": "Telegram returnerede ikke en sti til den \u00f8nskede fil."
+        },
+        "platform_setup_failed": {
+            "message": "Kunne ikke konfigurere Telegram-botten."
+        }
+    },
+    "issues": {
+        "deprecated_verify_ssl_default": {
+            "description": "En handling i Telegram bot fors\u00f8gte at hente en fil fra {url}, men serverens SSL-certifikat kunne ikke verificeres.\n\nIndstillingen **Kontroll\u00e9r SSL-certifikatet** er ikke angivet i handlingen. Derfor fors\u00f8gte Home Assistant at hente filen igen uden at kontrollere certifikatet. Denne mulighed fjernes i en kommende version, og s\u00e5 vil handlingen mislykkes.\n\nRet serverens SSL-certifikat for at l\u00f8se problemet. Uden kontrol kan enhver, der kan opsnappe forbindelsen, udgive sig for at v\u00e6re serveren, l\u00e6se de adgangsoplysninger, der er angivet i handlingen, og udskifte filen. Hvis du accepterer denne risiko, f.eks. for en server p\u00e5 dit eget netv\u00e6rk, kan du i stedet angive `verify_ssl: false` i de handlinger, der henter filer fra serveren (under **URL-indstillinger** i brugerfladen). Genstart derefter Home Assistant for at fjerne denne advarsel.",
+            "title": "En handling i Telegram bot henter filer fra en server med et SSL-certifikat, der ikke er verificeret"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "parse_mode": "Fortolkningstilstand"
+                },
+                "data_description": {
+                    "parse_mode": "Den fortolkningstilstand, der bruges, hvis der ikke er angivet en i selve beskeden."
+                },
+                "title": "Konfigur\u00e9r Telegram-botten"
+            }
+        }
+    },
     "selector": {
+        "authentication": {
+            "options": {
+                "basic": "Basic",
+                "bearer_token": "Bearer-token",
+                "digest": "Digest"
+            }
+        },
         "chat_action": {
             "options": {
-                "find_location": "Finder lokalitet"
+                "choose_sticker": "V\u00e6lger klisterm\u00e6rke",
+                "find_location": "Finder lokalitet",
+                "record_video": "Optager video",
+                "record_video_note": "Optager videobesked",
+                "record_voice": "Optager talebesked",
+                "typing": "Skriver",
+                "upload_document": "Uploader dokument",
+                "upload_photo": "Uploader foto",
+                "upload_video": "Uploader video",
+                "upload_video_note": "Uploader videobesked",
+                "upload_voice": "Uploader talebesked"
+            }
+        },
+        "media": {
+            "fields": {
+                "authentication": "Godkendelse",
+                "caption": "Ledsagetekst",
+                "file": "Fil",
+                "media_type": "Medietype",
+                "password": "Adgangskode",
+                "url": "URL",
+                "username": "Brugernavn",
+                "verify_ssl": "Kontroll\u00e9r SSL-certifikatet"
+            }
+        },
+        "media_type": {
+            "options": {
+                "animation": "Animation",
+                "audio": "Lyd",
+                "document": "Dokument",
+                "photo": "Foto",
+                "video": "Video"
+            }
+        },
+        "parse_mode": {
+            "options": {
+                "html": "HTML",
+                "markdown": "Markdown (\u00e6ldre version)",
+                "markdownv2": "MarkdownV2",
+                "plain_text": "Almindelig tekst"
+            }
+        },
+        "platforms": {
+            "options": {
+                "broadcast": "Kun afsendelse (Broadcast)",
+                "polling": "L\u00f8bende foresp\u00f8rgsler (Polling)",
+                "webhooks": "Webhooks"
             }
         }
     },
     "services": {
+        "answer_callback_query": {
+            "description": "Besvarer en callback-foresp\u00f8rgsel, som opst\u00e5r, n\u00e5r brugeren trykker p\u00e5 en knap i et inline-tastatur. Svaret vises som en notifikation \u00f8verst i chatten eller som en advarsel.",
+            "fields": {
+                "callback_query_id": {
+                    "description": "Det unikke ID p\u00e5 den callback-foresp\u00f8rgsel, der skal besvares.",
+                    "name": "Callback-foresp\u00f8rgslens ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal besvare callback-foresp\u00f8rgslen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "message": {
+                    "description": "Notifikationens tekst uden formatering.",
+                    "name": "Besked"
+                },
+                "show_alert": {
+                    "description": "Vis svaret i en dialogboks med en advarsel, som brugeren selv kan lukke.",
+                    "name": "Vis advarsel"
+                }
+            },
+            "name": "Besvar callback-foresp\u00f8rgsel"
+        },
+        "delete_message": {
+            "description": "Sletter en tidligere sendt besked.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID p\u00e5 den chat, hvor beskeden skal slettes.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal slette beskeden.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "message_id": {
+                    "description": "ID p\u00e5 den besked, der skal slettes.",
+                    "name": "Besked-ID"
+                }
+            },
+            "name": "Slet besked",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "download_file": {
+            "description": "Henter filen og gemmer den lokalt.",
+            "fields": {
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal hente filen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "directory_path": {
+                    "description": "Stien til den lokale mappe, hvor filen skal gemmes. Som standard bruges mappen 'telegram_bot' i Home Assistants konfigurationsmappe.",
+                    "example": "/config/telegram_bot",
+                    "name": "Mappesti"
+                },
+                "file_id": {
+                    "description": "ID p\u00e5 den fil, der skal hentes.",
+                    "name": "Fil-ID"
+                },
+                "file_name": {
+                    "description": "Det navn, som filen skal gemmes under. Lad feltet st\u00e5 tomt for at bruge det oprindelige filnavn.",
+                    "name": "Filnavn"
+                }
+            },
+            "name": "Download fil"
+        },
+        "edit_caption": {
+            "description": "Redigerer ledsageteksten til en tidligere sendt besked.",
+            "fields": {
+                "caption": {
+                    "description": "Den ledsagetekst, der skal vises i beskeden.",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "ID'et p\u00e5 den chat, hvor ledsageteksten skal redigeres.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal redigere ledsageteksten.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "message_id": {
+                    "description": "ID p\u00e5 den besked, der skal redigeres.",
+                    "name": "Besked-ID"
+                }
+            },
+            "name": "Redig\u00e9r ledsagetekst",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "edit_message": {
+            "description": "Redigerer en tidligere sendt besked.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID p\u00e5 den chat, hvor beskeden skal redigeres.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal redigere beskeden.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_web_page_preview": {
+                    "description": "Deaktiverer forh\u00e5ndsvisning af links i beskeden.",
+                    "name": "Deaktiv\u00e9r forh\u00e5ndsvisning af links"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "message": {
+                    "description": "Teksten i notifikationen.",
+                    "name": "Besked"
+                },
+                "message_id": {
+                    "description": "ID p\u00e5 den besked, der skal redigeres.",
+                    "name": "Besked-ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "title": {
+                    "description": "Valgfri titel til notifikationen. Titlen og beskeden s\u00e6ttes sammen s\u00e5dan: '%title\n%message'.",
+                    "name": "Titel"
+                }
+            },
+            "name": "Redig\u00e9r besked",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "edit_message_media": {
+            "description": "Redigerer medieindholdet i en tidligere sendt besked.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "caption": {
+                    "description": "Teksten, der f\u00f8lger med mediet.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "ID p\u00e5 den chat, hvor beskeden skal redigeres.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal redigere beskedens medieindhold.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til mediefilen.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "media_type": {
+                    "description": "Det nye medies type.",
+                    "name": "Medietype"
+                },
+                "message_id": {
+                    "description": "ID p\u00e5 den besked, der skal redigeres.",
+                    "name": "Besked-ID"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "url": {
+                    "description": "URL til mediefilen.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Redig\u00e9r beskedens medieindhold",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
+        "edit_replymarkup": {
+            "description": "Redigerer inline-tastaturet p\u00e5 en tidligere sendt besked.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID p\u00e5 den chat, hvor inline-tastaturet skal redigeres.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal redigere inline-tastaturet.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "message_id": {
+                    "description": "ID p\u00e5 den besked, der skal redigeres.",
+                    "name": "Besked-ID"
+                }
+            },
+            "name": "Redig\u00e9r inline-tastatur",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "leave_chat": {
+            "description": "Fjerner botten fra chatten.",
+            "fields": {
+                "chat_id": {
+                    "description": "Chat-ID for den gruppe, som botten skal fjernes fra.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal forlade chatten.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                }
+            },
+            "name": "Forlad chatten",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_animation": {
+            "description": "Sender en animation.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "caption": {
+                    "description": "Teksten, der f\u00f8lger med mediet.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende animationen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til en GIF-fil eller en H.264/MPEG-4 AVC-video uden lyd.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "url": {
+                    "description": "URL til en GIF-fil eller en H.264/MPEG-4 AVC-video uden lyd.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Send animation",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
+        "send_chat_action": {
+            "description": "Viser i chatten, hvad botten er i gang med.",
+            "fields": {
+                "chat_action": {
+                    "description": "Den aktivitet, der skal vises i chatten.",
+                    "name": "Chataktivitet"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende chathandlingen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                }
+            },
+            "name": "Vis chataktivitet",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_document": {
+            "description": "Sender et dokument.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "caption": {
+                    "description": "Teksten, der f\u00f8lger med mediet.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende dokumentet.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til et dokument.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "url": {
+                    "description": "URL til dokumentet.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Send dokument",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
         "send_location": {
             "description": "Sender en lokalitet.",
             "fields": {
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende lokaliteten.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
                 "latitude": {
+                    "description": "Den breddegrad, der skal sendes.",
                     "name": "Breddegrad"
                 },
                 "longitude": {
+                    "description": "Den l\u00e6ngdegrad, der skal sendes.",
                     "name": "L\u00e6ngdegrad"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
                 }
             },
-            "name": "Send lokalitet"
+            "name": "Send lokalitet",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_media_group": {
+            "description": "Sender fotos, videoer, dokumenter eller lydfiler som et album. Dokumenter kan kun samles med andre dokumenter og lydfiler kun med andre lydfiler.",
+            "fields": {
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende mediegruppen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "media": {
+                    "description": "V\u00e6lg 2 til 10 medier, der skal sendes samlet.",
+                    "name": "Medier"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "protect_content": {
+                    "description": "Beskytter indholdet af den sendte besked mod videresendelse og lagring.",
+                    "name": "Beskyt indhold"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                }
+            },
+            "name": "Send mediegruppe",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_message": {
+            "description": "Sender en notifikation.",
+            "fields": {
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende beskeden.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "disable_web_page_preview": {
+                    "description": "Deaktiverer forh\u00e5ndsvisning af links i beskeden.",
+                    "name": "Deaktiv\u00e9r forh\u00e5ndsvisning af links"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer. En tom liste fjerner det tidligere angivne tastatur.",
+                    "name": "Tastatur"
+                },
+                "message": {
+                    "description": "Notifikationens br\u00f8dtekst.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Besked"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "title": {
+                    "description": "Valgfri titel til notifikationen. Titlen og beskeden s\u00e6ttes sammen s\u00e5dan: '%title\n%message'.",
+                    "name": "Titel"
+                }
+            },
+            "name": "Send besked",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_message_draft": {
+            "description": "Viser en kladde i Telegram, mens resten af beskeden bliver genereret.",
+            "fields": {
+                "chat_id": {
+                    "description": "Et eller flere forh\u00e5ndsgodkendte chat-ID'er, som beskedkladden skal sendes til.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende beskedkladden.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "draft_id": {
+                    "description": "Unikt ID for beskedkladden. \u00c6ndringer af en kladde med samme ID vises med en animation.",
+                    "name": "Kladde-ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "message": {
+                    "description": "Den del af beskeden, der er klar til at blive vist midlertidigt.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Besked"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                }
+            },
+            "name": "Send beskedkladde",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_photo": {
+            "description": "Sender et billede.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "caption": {
+                    "description": "Teksten, der f\u00f8lger med mediet.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende billedet.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til et billede.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "url": {
+                    "description": "URL til billedet.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Send foto",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
+        "send_poll": {
+            "description": "Sender en afstemning.",
+            "fields": {
+                "allows_multiple_answers": {
+                    "description": "Angiv, om deltagerne kan v\u00e6lge flere svar.",
+                    "name": "Tillad flere svar"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende afstemningen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "is_anonymous": {
+                    "description": "Angiv, om afstemningen skal v\u00e6re anonym. Afstemninger er som standard anonyme.",
+                    "name": "Anonym afstemning"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "open_period": {
+                    "description": "Hvor l\u00e6nge afstemningen er \u00e5ben, efter at den er oprettet (5\u2013600 sekunder).",
+                    "name": "Afstemningens varighed"
+                },
+                "options": {
+                    "description": "Angiv 2\u201310 svarmuligheder p\u00e5 hver 1\u2013100 tegn.",
+                    "name": "Svarmuligheder"
+                },
+                "question": {
+                    "description": "Sp\u00f8rgsm\u00e5l til afstemningen (1\u2013300 tegn).",
+                    "name": "Sp\u00f8rgsm\u00e5l"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                }
+            },
+            "name": "Send afstemning",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
+        },
+        "send_sticker": {
+            "description": "Sender et klisterm\u00e6rke.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende klisterm\u00e6rket.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til et statisk klisterm\u00e6rke (.webp) eller et animeret klisterm\u00e6rke (.tgs).",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "sticker_id": {
+                    "description": "ID p\u00e5 et klisterm\u00e6rke, der ligger p\u00e5 Telegrams servere.",
+                    "name": "Klisterm\u00e6rke-ID"
+                },
+                "url": {
+                    "description": "URL til et statisk klisterm\u00e6rke (.webp) eller et animeret klisterm\u00e6rke (.tgs).",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Send klisterm\u00e6rke",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
+        "send_video": {
+            "description": "Sender en video.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "caption": {
+                    "description": "Teksten, der f\u00f8lger med mediet.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende videoen.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til en video.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "parse_mode": {
+                    "description": "Angiv, hvordan beskedteksten skal fortolkes.\nL\u00e6s mere i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Fortolkningstilstand"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "url": {
+                    "description": "URL til en video.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Send video",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
+        "send_voice": {
+            "description": "Sender en talebesked.",
+            "fields": {
+                "authentication": {
+                    "description": "V\u00e6lg godkendelsesmetode. Brug \u00bbBasic\u00ab til HTTP Basic, \u00bbDigest\u00ab til HTTP Digest eller \u00bbBearer-token\u00ab til godkendelse med et OAuth 2.0-bearer-token.",
+                    "name": "Godkendelsesmetode"
+                },
+                "caption": {
+                    "description": "Teksten, der f\u00f8lger med mediet.\nHvis Telegram ikke kan fortolke formateringen, kan du finde hj\u00e6lp i [vejledningen til tekstformatering]({formatting_options_url}).",
+                    "name": "Ledsagetekst"
+                },
+                "chat_id": {
+                    "description": "Liste over forh\u00e5ndsgodkendte chat-ID'er, som notifikationen skal sendes til. Hvis du ikke angiver nogen modtagere, bruges bottens f\u00f8rste tilladte chat-ID som standard.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal sende talebeskeden.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "disable_notification": {
+                    "description": "Send beskeden lydl\u00f8st. Brugere af iOS og webversionen f\u00e5r ingen notifikation. Android-brugere f\u00e5r en notifikation uden lyd.",
+                    "name": "Send lydl\u00f8st"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "file": {
+                    "description": "Lokal sti til en talebesked.",
+                    "name": "Fil"
+                },
+                "inline_keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. knapr\u00e6kke p\u00e5 det brugerdefinerede inline-tastatur. Adskil kommandoerne i hver r\u00e6kke med kommaer. Hver knap har tilknyttede callback-data.",
+                    "name": "Inline-tastatur"
+                },
+                "keyboard": {
+                    "description": "Angiv en liste med \u00e9n r\u00e6kke pr. tastaturr\u00e6kke. Adskil kommandoerne i hver r\u00e6kke med kommaer.",
+                    "name": "Tastatur"
+                },
+                "message_tag": {
+                    "description": "Tag p\u00e5 den sendte besked.",
+                    "name": "Beskedtag"
+                },
+                "message_thread_id": {
+                    "description": "Det unikke ID for den beskedtr\u00e5d (det emne), du vil sende til. G\u00e6lder kun supergrupper med forumfunktion.",
+                    "name": "Beskedtr\u00e5dens ID"
+                },
+                "password": {
+                    "description": "Adgangskode eller bearer-token til en URL, der kr\u00e6ver godkendelse.",
+                    "name": "Adgangskode"
+                },
+                "reply_to_message_id": {
+                    "description": "Angiv ID'et p\u00e5 en tidligere besked for at sende den nye besked som svar.",
+                    "name": "ID p\u00e5 den oprindelige besked"
+                },
+                "url": {
+                    "description": "URL til en talebesked.",
+                    "name": "URL"
+                },
+                "username": {
+                    "description": "Brugernavn til en URL, der kr\u00e6ver godkendelse med \u00bbBasic\u00ab eller \u00bbDigest\u00ab.",
+                    "name": "Brugernavn"
+                },
+                "verify_ssl": {
+                    "description": "Sl\u00e5 kontrol af SSL-certifikatet til eller fra. Sl\u00e5 kontrollen fra, hvis du henter filen fra en webadresse og ikke vil kontrollere serverens SSL-certifikat.",
+                    "name": "Kontroll\u00e9r SSL-certifikatet"
+                }
+            },
+            "name": "Send talebesked",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                },
+                "url_options": {
+                    "name": "URL-indstillinger"
+                }
+            }
+        },
+        "set_message_reaction": {
+            "description": "Angiver, hvordan botten reagerer p\u00e5 en bestemt besked.",
+            "fields": {
+                "chat_id": {
+                    "description": "ID p\u00e5 den chat, der indeholder beskeden.",
+                    "name": "Chat-ID"
+                },
+                "config_entry_id": {
+                    "description": "Konfigurationsemnet for den Telegram-bot, der skal angive reaktionen p\u00e5 beskeden.",
+                    "name": "Konfigurationsemnets ID"
+                },
+                "entity_id": {
+                    "description": "De notifikationsentiteter, der angiver, hvilke chats handlingen g\u00e6lder for.",
+                    "name": "Notifikationsmodtager"
+                },
+                "is_big": {
+                    "description": "Angiv, om animationen af reaktionen skal v\u00e6re stor.",
+                    "name": "Stor animation"
+                },
+                "message_id": {
+                    "description": "ID p\u00e5 den besked, som botten skal reagere p\u00e5.",
+                    "name": "Besked-ID"
+                },
+                "reaction": {
+                    "description": "Den emoji, som botten skal reagere med.",
+                    "name": "Reaktion"
+                }
+            },
+            "name": "Angiv reaktion p\u00e5 besked",
+            "sections": {
+                "additional_fields": {
+                    "name": "Flere indstillinger"
+                }
+            }
         }
     }
 }

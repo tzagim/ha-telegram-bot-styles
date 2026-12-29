@@ -448,10 +448,6 @@
                     "description": "Lista de filas de ordes, separadas por comas, para crear un teclado en li\u00f1a personalizado con bot\u00f3ns cos datos de callback asociados.",
                     "name": "Teclado en li\u00f1a"
                 },
-                "message": {
-                    "description": "Corpo da mensaxe da notificaci\u00f3n.",
-                    "name": "Mensaxe"
-                },
                 "message_id": {
                     "description": "ID da mensaxe que se vai editar.",
                     "name": "ID da mensaxe"

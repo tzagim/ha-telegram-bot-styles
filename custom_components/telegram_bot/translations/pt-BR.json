@@ -85,7 +85,8 @@
     "config_subentries": {
         "allowed_chat_ids": {
             "abort": {
-                "already_configured": "Chat j\u00e1 configurado"
+                "already_configured": "Chat j\u00e1 configurado",
+                "entry_not_loaded": "{telegram_bot} n\u00e3o est\u00e1 carregado"
             },
             "entry_type": "ID de chat permitido",
             "error": {
@@ -281,7 +282,14 @@
         },
         "media": {
             "fields": {
-                "username": "Usu\u00e1rio"
+                "authentication": "Autentica\u00e7\u00e3o",
+                "caption": "Legenda",
+                "file": "Arquivo",
+                "media_type": "Tipo de m\u00eddia",
+                "password": "Senha",
+                "url": "URL",
+                "username": "Usu\u00e1rio",
+                "verify_ssl": "Verificar SSL"
             }
         },
         "media_type": {
@@ -314,6 +322,7 @@
             "description": "Responde a uma consulta de retorno de chamada originada ao clicar em um bot\u00e3o do teclado em linha. A resposta ser\u00e1 exibida ao usu\u00e1rio como uma notifica\u00e7\u00e3o na parte superior da tela do chat ou como um alerta.",
             "fields": {
                 "callback_query_id": {
+                    "description": "ID \u00fanico da resposta do callback.",
                     "name": "ID da consulta de retorno da chamada"
                 },
                 "config_entry_id": {
@@ -347,6 +356,7 @@
                     "name": "Destino da notifica\u00e7\u00e3o"
                 },
                 "message_id": {
+                    "description": "ID da mensagem a ser exclu\u00edda.",
                     "name": "ID da mensagem"
                 }
             },
@@ -455,7 +465,12 @@
                     "name": "T\u00edtulo"
                 }
             },
-            "name": "Editar mensagem"
+            "name": "Editar mensagem",
+            "sections": {
+                "additional_fields": {
+                    "name": "Op\u00e7\u00f5es adicionais"
+                }
+            }
         },
         "edit_message_media": {
             "description": "Edita o conte\u00fado de m\u00eddia de uma mensagem enviada anteriormente.",
@@ -515,6 +530,9 @@
             },
             "name": "Editar m\u00eddia da mensagem",
             "sections": {
+                "additional_fields": {
+                    "name": "Op\u00e7\u00f5es adicionais"
+                },
                 "url_options": {
                     "name": "Op\u00e7\u00f5es de URL"
                 }
@@ -544,7 +562,12 @@
                     "name": "ID da mensagem"
                 }
             },
-            "name": "Editar marca\u00e7\u00e3o de resposta"
+            "name": "Editar marca\u00e7\u00e3o de resposta",
+            "sections": {
+                "additional_fields": {
+                    "name": "Op\u00e7\u00f5es adicionais"
+                }
+            }
         },
         "leave_chat": {
             "description": "Remove o bot do chat.",
@@ -562,7 +585,12 @@
                     "name": "Destino da notifica\u00e7\u00e3o"
                 }
             },
-            "name": "Sair do chat"
+            "name": "Sair do chat",
+            "sections": {
+                "additional_fields": {
+                    "name": "Op\u00e7\u00f5es adicionais"
+                }
+            }
         },
         "send_animation": {
             "description": "Envia uma anima\u00e7\u00e3o.",
@@ -638,6 +666,9 @@
             },
             "name": "Enviar anima\u00e7\u00e3o",
             "sections": {
+                "additional_fields": {
+                    "name": "Op\u00e7\u00f5es adicionais"
+                },
                 "url_options": {
                     "name": "Op\u00e7\u00f5es de URL"
                 }

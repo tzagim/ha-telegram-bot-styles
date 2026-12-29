@@ -52,7 +52,7 @@
                     "name": "ID de petici\u00f3 del 'callback'"
                 },
                 "message": {
-                    "description": "Missatge de text de la notificaci\u00f3, sense format.",
+                    "description": "Cos del missatge de text de la notificaci\u00f3, sense format.",
                     "name": "Missatge"
                 },
                 "show_alert": {
@@ -78,7 +78,7 @@
             "description": "Edita el t\u00edtol d'un missatge enviat anteriorment.",
             "fields": {
                 "caption": {
-                    "description": "Missatge/cos de la notificaci\u00f3.",
+                    "description": "Cos del missatge de la notificaci\u00f3.",
                     "name": "T\u00edtol"
                 },
                 "chat_id": {
@@ -107,10 +107,6 @@
                 "inline_keyboard": {
                     "description": "Llista de files de comandes, separades per comes, per crear tecles personalitzades amb botons associats a dades pels 'callbacks'.",
                     "name": "Teclat en l\u00ednia"
-                },
-                "message": {
-                    "description": "Missatge/cos de la notificaci\u00f3.",
-                    "name": "Missatge"
                 },
                 "message_id": {
                     "name": "ID del missatge"
@@ -339,6 +335,7 @@
                     "name": "Teclat"
                 },
                 "message": {
+                    "description": "Cos del missatge de la notificaci\u00f3.\nNo es poden processar les entitats? Formata el missatge segons les [opcions de format]({formatting_options_url}).",
                     "name": "Missatge"
                 },
                 "message_tag": {

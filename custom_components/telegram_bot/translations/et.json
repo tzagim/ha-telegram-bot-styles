@@ -424,10 +424,6 @@
                     "description": "Komadega eraldatud k\u00e4skude ridade nimekiri, et teha kohandatud inline-klaviatuur koos nuppudega ja nendega seotud tagasikutsumisandmetega.",
                     "name": "Tekstisisene klaviatuur"
                 },
-                "message": {
-                    "description": "Teatise s\u00f5numi sisu.",
-                    "name": "S\u00f5num"
-                },
                 "message_id": {
                     "description": "Redigeeritava s\u00f5numi ID.",
                     "name": "S\u00f5numi ID"

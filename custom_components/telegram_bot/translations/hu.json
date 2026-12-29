@@ -448,10 +448,6 @@
                     "description": "Parancsok sorainak list\u00e1ja, vessz\u0151vel elv\u00e1lasztva, hogy egy\u00e9ni be\u00e1gyazott billenty\u0171zetet hozzunk l\u00e9tre gombokkal, melyekhez hozz\u00e1rendelt visszah\u00edv\u00e1si adatok tartoznak.",
                     "name": "Be\u00e1gyazott billenty\u0171zet"
                 },
-                "message": {
-                    "description": "Az \u00e9rtes\u00edt\u00e9s \u00fczenet t\u00f6rzse.",
-                    "name": "\u00dczenet"
-                },
                 "message_id": {
                     "description": "A szerkesztend\u0151 \u00fczenet azonos\u00edt\u00f3ja.",
                     "name": "\u00dczenetazonos\u00edt\u00f3"

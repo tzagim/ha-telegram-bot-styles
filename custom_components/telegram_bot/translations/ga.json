@@ -438,10 +438,6 @@
                     "description": "Liosta sraitheanna orduithe, scartha le cam\u00f3ga, chun m\u00e9archl\u00e1r saincheaptha inl\u00edne a chruth\u00fa le cnaip\u00ed agus sonra\u00ed glaonna ar ais gaolmhara leo.",
                     "name": "M\u00e9archl\u00e1r inl\u00edne"
                 },
-                "message": {
-                    "description": "Corp teachtaireachta an fh\u00f3gra.",
-                    "name": "Teachtaireacht"
-                },
                 "message_id": {
                     "description": "Aitheantas an teachtaireachta at\u00e1 le heagarth\u00f3ireacht.",
                     "name": "Aitheantas Teachtaireachta"

@@ -433,10 +433,6 @@
                     "description": "Lista de linhas de comandos, separadas por v\u00edrgulas, para criar um teclado embutido personalizado com bot\u00f5es e dados de retorno associados.",
                     "name": "Teclado embutido"
                 },
-                "message": {
-                    "description": "Corpo da mensagem da notifica\u00e7\u00e3o.",
-                    "name": "Mensagem"
-                },
                 "message_id": {
                     "description": "ID da mensagem a editar.",
                     "name": "ID da mensagem"

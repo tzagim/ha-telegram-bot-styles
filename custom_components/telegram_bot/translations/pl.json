@@ -36,6 +36,13 @@
                 }
             }
         },
+        "send_message": {
+            "sections": {
+                "additional_fields": {
+                    "name": "Opcje dodatkowe"
+                }
+            }
+        },
         "send_photo": {
             "fields": {
                 "password": {

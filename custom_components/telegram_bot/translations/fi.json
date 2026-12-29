@@ -63,10 +63,6 @@
                     "description": "Luettelo komentoriveist\u00e4, jotka on erotettu pilkulla, jotta voidaan luoda mukautettu rivin\u00e4pp\u00e4imist\u00f6, jossa on painikkeita ja niihin liittyvi\u00e4 takaisinsoittotietoja.",
                     "name": "Sis\u00e4\u00e4nrakennettu n\u00e4pp\u00e4imist\u00f6"
                 },
-                "message": {
-                    "description": "Ilmoituksen tekstiosa.",
-                    "name": "Viesti"
-                },
                 "message_id": {
                     "name": "Viestin tunnus"
                 },

@@ -46,10 +46,6 @@
                 "inline_keyboard": {
                     "name": "Innebygd tastatur"
                 },
-                "message": {
-                    "description": "Meldingstekst til varslingen.",
-                    "name": "Melding"
-                },
                 "message_id": {
                     "name": "Meldings-id"
                 },

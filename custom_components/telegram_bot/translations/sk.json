@@ -448,10 +448,6 @@
                     "description": "Zoznam riadkov pr\u00edkazov oddelen\u00fdch \u010diarkami na vytvorenie vlastnej riadkovej kl\u00e1vesnice s tla\u010didlami s pr\u00edslu\u0161n\u00fdmi \u00fadajmi sp\u00e4tn\u00e9ho volania.",
                     "name": "Vstavan\u00e1 kl\u00e1vesnica"
                 },
-                "message": {
-                    "description": "Telo spr\u00e1vy ozn\u00e1menia.",
-                    "name": "Spr\u00e1va"
-                },
                 "message_id": {
                     "description": "ID spr\u00e1vy, ktor\u00fa chcete upravi\u0165.",
                     "name": "ID spr\u00e1vy"

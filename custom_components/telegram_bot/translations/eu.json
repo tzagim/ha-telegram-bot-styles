@@ -176,10 +176,6 @@
                 "entity_id": {
                     "description": "Jakinarazpen helburuak."
                 },
-                "message": {
-                    "description": "Jakinarazpenaren mezu-gorputza.",
-                    "name": "Mezua"
-                },
                 "message_id": {
                     "name": "Mezu ID-a"
                 },

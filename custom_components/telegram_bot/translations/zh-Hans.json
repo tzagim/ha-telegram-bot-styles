@@ -410,10 +410,6 @@
                     "description": "\u547d\u4ee4\u5217\u8868\uff0c\u4ee5\u9017\u53f7\u5206\u9694\uff0c\u7528\u4e8e\u5236\u4f5c\u5e26\u6709\u5e26\u6709\u5173\u8054\u56de\u8c03\u6570\u636e\u7684\u6309\u94ae\u7684\u81ea\u5b9a\u4e49\u5185\u8054\u952e\u76d8\u83dc\u5355\u3002",
                     "name": "\u5185\u8054\u952e\u76d8"
                 },
-                "message": {
-                    "description": "\u901a\u77e5\u7684\u6d88\u606f\u6b63\u6587\u3002",
-                    "name": "\u6d88\u606f"
-                },
                 "message_id": {
                     "description": "\u8981\u7f16\u8f91\u7684\u6d88\u606f\u7684\u6807\u8bc6\u7b26\u3002",
                     "name": "\u6d88\u606f ID"
